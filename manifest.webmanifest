@@ -1,0 +1,21 @@
+{
+ "name": "לוח השנה של משפחת שינברג",
+ "short_name": "משפחת שינברג",
+ "description": "נכדי סבא צבי וסבתא רבקה שינברג ז״ל: ימי הולדת, עצי משפחה וזיכרונות",
+ "lang": "he",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "background_color": "#fcfaf8",
+ "theme_color": "#8a3454",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
