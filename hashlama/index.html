@@ -208,7 +208,7 @@ function toast(t){const x=$("toast");x.textContent=t;x.classList.add("on");setTi
 /* ---------- בחירת שם ---------- */
 function showResults(){ const q=$("q").value.trim(), ul=$("results"); ul.replaceChildren(); if(q.length<1) return;
   Object.values(P).filter(p=>p.name.includes(q)).sort((a,b)=>(b.name.startsWith(q)-a.name.startsWith(q))||a.name.localeCompare(b.name,"he")).slice(0,40).forEach(p=>{ const li=el("li"), b=el("button");
-    b.append(document.createTextNode(dn(p)+" "), el("small",null,"· "+(({"מייסדי המשפחה": "סבא צבי וסבתא רבקה ז״ל", "דורות קודמים": "הדורות הקודמים", "דינה וישראל בן שחר": "משפחת בן שחר (דינה וישראל)", "יוסי ועירית שינברג": "משפחת שינברג (יוסי ועירית)", "שלמה וציפי שינברג": "משפחת שינברג (שלמה וציפי)", "לאה ויאיר הס": "משפחת הס (לאה ויאיר)"})[p.branch]||p.branch)+(p.parents.length?" · ילד/ה של "+p.parents.map(x=>P[x]?.name.split(" ").slice(0,/^סב/.test(P[x]?.name)?2:1).join(" ")).join(" ו"):"")));
+    b.append(document.createTextNode(dn(p)+" "), el("small",null,"· "+(({"מייסדי המשפחה": "סבא צבי וסבתא רבקה ז״ל", "דורות קודמים": "הדורות הקודמים", "דינה וישראל בן שחר": "בן שחר", "יוסי ועירית שינברג": "שינברג יוסי ועירית", "שלמה וציפי שינברג": "שינברג שלמה וציפי", "לאה ויאיר הס": "הס"})[p.branch]||p.branch)+(p.parents.length?" · ילד/ה של "+p.parents.map(x=>P[x]?.name.split(" ").slice(0,/^סב/.test(P[x]?.name)?2:1).join(" ")).join(" ו"):"")));
     b.onclick=()=>choose(p.id); li.append(b); ul.append(li); });
   if(askWho&&q.length>=2){ const li=el("li"), b=el("button",null,`אני לא ברשימה. להמשיך בשם "${q}"`); b.onclick=()=>{ setWho(q,""); const g=pending; pending=null; g?open(g):ask(false); }; li.append(b); ul.append(li); } }
 /* שדה אחד: בפעם הראשונה שואלים "מי אתם", אחר כך רק על מי ממלאים */
