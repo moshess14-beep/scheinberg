@@ -174,11 +174,30 @@ function applyLink(id,kind,text,rel){ const p=P[id], q=P[rel]; if(kind==="הוס
   if(text==="הורה"){ if(q.parents.includes(id)||q.parents.length>1||q.g>0) return; p.ext=true; p.g=q.g-1; p.branch="דורות קודמים"; addParent(p,q); return; } if(text==="בן זוג"){ if(p.parents.includes(rel)||q.parents.includes(id)) return; if(!p.spouses.includes(rel)) p.spouses.push(rel); if(!q.spouses.includes(id)) q.spouses.push(id); if(was||p.branch==="נוספו ע״י המשפחה"||(!p.parents.length&&q.parents.length)){ p.branch=elderBase(q)?"דורות קודמים":q.branch; p.g=q.g; p.ext=elderBase(q); if(!p.parents.length) p.rel="בן/בת זוג"; } return; }
   if(text!=="הורים") return; const up=(x,s)=>x===id||P[x]&&!s.has(x)&&(s.add(x),P[x].parents.some(y=>up(y,s))); const par=[rel,...q.spouses.filter(x=>P[x]).slice(0,1)]; if(par.some(x=>up(x,new Set()))) return; const eb=elderBase(q); p.parents=par;
   const down=(x,g,b,s)=>{ if(s.has(x)) return; s.add(x); P[x].g=eb?Math.min(0,g):g; P[x].ext=eb; P[x].branch=b; for(const y of P[x].spouses) if(P[y]&&!P[y].parents.length){ P[y].g=eb?Math.min(0,g):g; P[y].ext=eb; P[y].branch=b; } for(const c of Object.values(P)) if(c.parents.includes(x)) down(c.id,g+1,b,s); }; down(id,q.g+1,eb?"דורות קודמים":q.branch==="מייסדי המשפחה"?p.branch:q.branch,new Set()); }
+/* ---------- ביטול: כל שורה שנשמרה מהאתר אפשר לבטל (משותף ללוח ולדף ההשלמה) ----------
+   שורת ביטול בגיליון: סוג "ביטול". מזהה קשור (עמודה 12) = המפתח של השורה שמבטלים.
+   מזהה ושם = האדם שהשורה המבוטלת עוסקת בו; טקסט = מה בוטל, במילים (לעדכונים ולסיכום במייל); מזהה שורה = חדש (X-...).
+   המפתח של שורה = מזהה השורה שלה. לשורה בלי מזהה שורה (ישנות, "פרטי קשר"): זמן|מזהה|סוג.
+   שורה שבוטלה נחשבת כאילו לא נכתבה, ולכן הערך שהיה לפניה חוזר. שורת ביטול עצמה לא מתבטלת (כדי להחזיר, שומרים שוב).
+   מחיקת אדם שנוסף מהאתר = ביטול השורה שהוסיפה אותו (ילד/בן זוג/הורה/אדם חדש: שם מזהה השורה = מזהה האדם).
+   איתו נעלם כל מה שתלוי בו: כל שורה שהמזהה, המזהה הקשור או מזהה השורה שלה הוא האדם (תאריכים, תמונה, סיפור, הערות,
+   קשרים, וילדים או בני זוג שנוספו אליו, וכך הלאה). אנשים מהמאגר עצמו לא נמחקים כך (רק שורת "הוסר" של מנהל האתר).
+   תאריכים משפחתיים (סוג "מפגש") ממשיכים להתבטל בשיטה שלהם (טקסט "בוטל"). */
+const UNDO_KIND="ביטול", NEW_KINDS=["ילד חדש","בן זוג חדש","הורה חדש","אדם חדש"];
+const rcell=v=>String(v??"").replace(/^'(?=[=+\-@])/,"").trim();
+const rowKey=r=>rcell(r[13])||[rcell(r[0]),rcell(r[2]),rcell(r[4])].join("|");
+const isNewRow=r=>NEW_KINDS.includes(r[4])||String(r[4]).startsWith("חופשי:");
+/* השורות שבתוקף: בלי שורות הביטול, בלי מה שבוטל, ובלי מה שתלוי באדם שנמחק */
+function liveRows(rows){ const off=new Set(); for(const r of rows) if(r[4]===UNDO_KIND&&rcell(r[12])) off.add(rcell(r[12]));
+  const gone=new Set(), drop=r=>{ if(isNewRow(r)&&rcell(r[13])) gone.add(rcell(r[13])); return false; };
+  let out=rows.filter(r=>r[4]!==UNDO_KIND&&(!off.has(rowKey(r))||drop(r)));
+  for(let n=-1;n!==gone.size;){ n=gone.size; out=out.filter(r=>![r[2],r[12],r[13]].some(x=>gone.has(rcell(x)))||drop(r)); }
+  return out; }
 function rebuild(){
   P=Object.fromEntries(DATA.people.map(p=>[p.id,{...p,parents:[...p.parents],spouses:[...p.spouses],added:null}]));
   EV=DATA.events.map(e=>({...e,by:null}));
   // שורה: [זמן, מי, מזהה, שם, סוג, יום, חודש, שנה, עברי, לועזי, אחרי שקיעה, טקסט, קשור, מזהה שורה]
-  for(const r of SUBS){ const [ts,by,id,name,kind,d,m,y,,,,text,rel,rowId]=r; const info={by,ts}; const cert=/^\[בספק\]/.test(String(text||""))?"בספק":"ודאי";
+  for(const r of liveRows(SUBS)){ const [ts,by,id,name,kind,d,m,y,,,,text,rel,rowId]=r; const info={by,ts}; const cert=/^\[בספק\]/.test(String(text||""))?"בספק":"ודאי";
     if(kind==="קשר"||kind==="הוסר"){ applyLink(id,kind,text,rel); if(!P[id]) EV=EV.filter(e=>!e.ids.includes(id)); continue; }
     if(kind==="תמונה"){ if(P[id]&&text) P[id].photo=String(text); continue; }
     if(kind==="שינוי שם"){ if(P[id]&&String(name).trim()) P[id].name=String(name).trim(); continue; }
