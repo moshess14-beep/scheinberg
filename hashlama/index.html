@@ -150,6 +150,8 @@ const api = (!LIVE && API_URL) ? {
   submit:async rows=>{const a=JSON.parse(LS.get("hessSubs")||"[]");rows.forEach(r=>a.push([new Date().toISOString()].concat(r)));LS.set("hessSubs",JSON.stringify(a));return a},
 };
 
+/* למי כבר יש תמונה במאגר עצמו (לא מהגיליון), כדי לא לסמן אותה כחסרה */
+const BASE_PHOTO=new Set(["SHN-0001", "SHN-0002", "SHN-0003", "SHN-0004", "SHN-0005", "SHN-0006", "SHN-0015", "SHN-0016", "SHN-0017", "SHN-0019", "SHN-0021", "SHN-0022", "SHN-0025", "SHN-0026", "SHN-0027", "SHN-0028", "SHN-0029", "SHN-0030", "SHN-0032", "SHN-0033", "SHN-0034", "SHN-0035", "SHN-0037", "SHN-0038", "SHN-0040", "SHN-0043", "SHN-0044", "SHN-0075", "SHN-0076", "SHN-0077", "SHN-0078", "SHN-0079", "SHN-0080", "SHN-0082", "SHN-0087", "SHN-0088", "SHN-0091", "SHN-0092", "SHN-0094", "SHN-0127", "SHN-0128", "SHN-0129", "SHN-0130", "SHN-0140", "SHN-0141", "SHN-0148", "SHN-0149", "SHN-0158", "SHN-0159", "SHN-0176", "SHN-0177", "SHN-0220"]);
 const PHOTOS_ON=true;   // תמונות פתוחות להעלאה (החלטת משה, 30/11/2026). לכיבוי בהמשך: false
 /* תמונות שמורות בגיליון; הדף מושך כל תמונה לפי המזהה שלה, פעם אחת */
 const PHOTO_CACHE={};
@@ -255,7 +257,7 @@ function render(){
   /* שלב 1: האדם עצמו, בן/בת הזוג והילדים */
   box.append(el("h2","step","שלב 1 · אתם, בן/בת הזוג והילדים"));
   box.append(unit(p,st,new Set()));
-  $("summary").textContent=st.miss?`חסרים כאן ${st.miss} תאריכים מתוך ${st.total}. ממלאים רק את מה שיודעים.`:`כל ${st.total} התאריכים כאן מלאים. תודה!`;
+  $("summary").textContent=st.miss?`המשפחה מלאה ב-${Math.floor((st.total-st.miss)*100/st.total)}%. חסרים ${st.miss} פרטים (תאריכים ותמונות) מתוך ${st.total}. ממלאים רק את מה שיודעים.`:`✓ הכול מלא: כל ${st.total} התאריכים והתמונות. תודה!`;
   /* שלב 2: כל מי שחסר במשפחה המורחבת - קודם הקרובים (הורים, אחים ומשפחותיהם), אחר כך שאר הענף */
   const mine=famIds(p); const anchor=p.parents.length?p:(partnerOf(p)||p);
   const near=anchor.parents.length&&P[anchor.parents[0]]?famIds(P[anchor.parents[0]]):new Set();
@@ -284,7 +286,7 @@ function unit(p,st,seen){
   const a3=el("button","btn small","תיקון / הערה"); a3.onclick=()=>{editing={mode:"note",pid:p.id};render()}; acts.append(a3);
   if(editing&&editing.pid===p.id&&["child","spouse","note"].includes(editing.mode)) acts.append(editor(p,editing.mode));
   u.append(acts);
-  const n=st.miss-before; h.append(el("span","cnt tag "+(n?"miss":"ok"),n?`חסרים ${n}`:"מלא"));
+  const n=st.miss-before; h.append(el("span","cnt tag "+(n?"miss":"ok"),n?`חסרים ${n}`:"✓ מלא"));
   return u;
 }
 function row(p,kind,st,partner,wide){
@@ -293,13 +295,13 @@ function row(p,kind,st,partner,wide){
   const title=kind==="נישואין"?"יום הנישואין · "+coupleP(p,partner):kind==="פטירה"?p.name+" ז״ל · פטירה":dn(p);
   if(kind==="לידה"){ const a=el("a","nm",title); a.href="../?p="+encodeURIComponent(p.id); r.append(a); } else r.append(el("span","nm",title));
   if(kind==="לידה"){ const eb=el("button","btn small ren","שינוי שם"); eb.title="שינוי שם"; eb.setAttribute("aria-label","שינוי שם של "+p.name); eb.onclick=()=>{editing={mode:"name",pid:p.id};render()}; r.append(eb);
-    if(PHOTOS_ON){ const pb=el("button","btn small ren",p.photo?"החלפת תמונה":"תמונה"); pb.title="הוספת תמונה"; pb.setAttribute("aria-label","הוספת תמונה של "+p.name); pb.onclick=()=>pickPhoto(p); r.append(pb); }
+    if(PHOTOS_ON){ const hasPh=!!p.photo||BASE_PHOTO.has(p.id); st.total++; if(!hasPh) st.miss++; const pb=el("button","btn small "+(hasPh?"ren":"primary"),hasPh?"החלפת תמונה":"חסרה תמונה"); pb.title="הוספת תמונה"; pb.setAttribute("aria-label","הוספת תמונה של "+p.name); pb.onclick=()=>pickPhoto(p); r.append(pb); }
     if(p.photo){ const im=el("img","thumb"); setPhoto(im,p.photo); im.alt=""; im.referrerPolicy="no-referrer"; r.prepend(im); } } if(kind==="לידה"&&p.added) r.append(el("span","tag new","חדש"+fmtBy(p.added)));
   if(wide&&r.dataset.who) r.append(el("span","role",r.dataset.who));
   r.append(el("span","sp"));
   if(wide){ const sk=el("button","btn small","לא יודע/ת"); sk.onclick=()=>{skipped.add(p.id);editing=null;render()}; r.append(sk); }
   if(e){ const full=complete(e); if(!full) st.miss++;
-    r.append(el("span","tag "+(full?"ok":"miss"),hebTxt(e.y,e.m,e.d)+(e.y?"":" · שנה חסרה")+(e.cert==="בספק"?" · לאימות":e.y&&e.cert!=="ודאי"?" · לאימות":"")+fmtBy(e.by)));
+    r.append(el("span","tag "+(full?"ok":"miss"),(full?"✓ ":"")+hebTxt(e.y,e.m,e.d)+(e.y?"":" · שנה חסרה")+(e.cert==="בספק"?" · לאימות":e.y&&e.cert!=="ודאי"?" · לאימות":"")+fmtBy(e.by)));
     const b=el("button","btn small",full?"תיקון":"השלמה"); b.onclick=()=>{editing={mode:"date",pid:p.id,kind,partner:partner?.id,pre:e};render()}; r.append(b);
   } else { st.miss++; r.append(el("span","tag miss","חסר")); const b=el("button","btn small primary","הוספת תאריך"); b.onclick=()=>{editing={mode:"date",pid:p.id,kind,partner:partner?.id};render()}; r.append(b); }
   if(kind==="לידה"&&editing&&editing.mode==="name"&&editing.pid===p.id) r.append(editor(p,"name"));
