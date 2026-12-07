@@ -328,7 +328,9 @@ $("#go").onclick=e=>{ e.currentTarget.blur(); const now=Date.now();
   else if(G.pa){ G.pt+=now-G.pa; G.pa=0; } else G.pa=now;
   save(); tick(); render(); poll(); };
 $("#reset").onclick=e=>{ e.currentTarget.blur(); if(!confirm("לאפס את התחרות? הניקוד יתחיל מאפס (בונוס החידות נשאר).")) return;
-  G={start:0,dur:Math.min(60,Math.max(1,+$("#mins").value||5))*60000,pt:0,pa:0,end:0}; if(TEST) LS.set("rows",[]); save(); tick(); poll(); };
+  G={start:0,dur:Math.min(60,Math.max(1,+$("#mins").value||5))*60000,pt:0,pa:0,end:0}; if(TEST) LS.set("rows",[]); save();
+  if(confirm("לאפס גם את החידות? (נקודות הבונוס והתשובות שנחשפו)")){ LS.set("bonus",{}); LS.set("shown",{}); location.reload(); return; }
+  tick(); poll(); };
 
 /* ---------- קריאת העדכונים מהגיליון (רק קריאה), כל 8 שניות ---------- */
 let busy=false, lastOk=0;
