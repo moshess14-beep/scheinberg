@@ -152,6 +152,9 @@ h1 .ic{color:var(--berry);width:1.4em;height:1.4em}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(640px,100vw);max-width:100vw;max-height:92vh;border-radius:14px;box-shadow:0 24px 60px -18px rgba(36,33,40,.5)}
 dialog::backdrop{background:rgba(36,33,40,.45)}
 .card>img{width:100%;height:min(340px,42vh);object-fit:contain;background:rgba(36,33,40,.06);display:block}
+.phbox{background:var(--blush);border-radius:10px;padding:12px 14px;margin:6px 0 14px}.phbox .help{color:var(--soft);font-size:.92rem}.phbox .line{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.phx{position:relative;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:-46px;padding:0 10px 8px;min-height:46px;align-items:flex-end;pointer-events:none}
+.pch{pointer-events:auto;display:inline-flex;gap:5px;align-items:center;background:rgba(255,255,255,.92);border:1px solid #cdbfc2;border-radius:6px;min-height:34px;padding:3px 10px;color:var(--berry);font-weight:600;font-size:.88rem}.pch .ic{width:16px;height:16px}
 .bar2{display:flex;gap:8px;padding:8px 12px 0}.bar2 button{background:none;border:0;min-height:44px;padding:6px 10px;color:var(--berry);font-weight:600}.bar2 .x{margin-inline-start:auto}
 .ci{padding:0 clamp(18px,4vw,30px) 26px}
 .card h2{font-size:clamp(1.5rem,5vw,2rem);font-weight:700;line-height:1.15;margin:0 0 4px;overflow-wrap:anywhere}
@@ -765,12 +768,21 @@ const fmtWhen=ts=>{ const d=new Date(ts); if(isNaN(d)) return ""; const n=dateTo
 function lastEdit(id){ for(let i=SUBS.length-1;i>=0;i--){ const r=SUBS[i]; if(r[2]===id||r[12]===id||r[13]===id) return `עדכון אחרון: ${r[1]}, ${fmtWhen(r[0])}`; } return ""; }
 function bar(back,label){ const w=el("div","bar2"); if(back){ const k=el("button",null,label); k.onclick=back; w.append(k); } const x=el("button","x","סגירה"); x.onclick=()=>tryClose(); w.append(x); return w; }
 let dirty=()=>false; function tryClose(){ if(editing&&dirty()&&!confirm("יש שינויים שעוד לא נשמרו. לסגור בלי לשמור?")) return; editing=false; $("dlg").close(); }
+/* כפתורי תמונה בראש הכרטיס: בלי תמונה, אזור בולט עם "צילום עכשיו" ו"בחירת תמונה"; עם תמונה, כפתור קטן "החלפת התמונה" על התמונה.
+   הקובץ שנבחר עובר לטופס העריכה (openEdit עם file), שמקטין ומציג אותו כמו בבחירה מהטופס, ושם לוחצים שמירה.
+   לנפטרים אין סלפי: "הוספת תמונה" מצלמת במצלמה האחורית (למשל תמונה ישנה), ו"בחירת תמונה" מהטלפון או מהמחשב */
+function photoBox(p,has){ const w=el("div",has?"phx":"phbox"), mkIn=cap=>{ const i=el("input"); i.type="file"; i.accept="image/*"; if(cap) i.setAttribute("capture",cap); i.hidden=true; i.onchange=()=>{ const f=i.files[0]; if(f) openEdit(p,"",f); }; w.append(i); return i; };
+  const cam=mkIn(p.dead?"environment":"user"), gal=mkIn(""), btn=(cls,ic,t,inp)=>{ const k=el("button",cls); k.type="button"; if(ic) k.append(icon(ic)); k.append(t); k.onclick=()=>inp.click(); return k; };
+  cam.setAttribute("aria-label",p.dead?"הוספת תמונה":"צילום עכשיו"); gal.setAttribute("aria-label","בחירת תמונה");
+  if(!has){ const l=el("div","line"); l.append(btn("pen full","cam",p.dead?"הוספת תמונה":"צילום עכשיו",cam),btn("pen",null,"בחירת תמונה",gal)); w.append(el("div","help","אין עדיין תמונה"+(p.dead?". אפשר לצלם תמונה ישנה או לבחור מהטלפון":"")),l); return w; }
+  const t=el("button","pch"); t.type="button"; t.append(icon("cam"),"החלפת התמונה"); t.onclick=()=>{ t.remove(); w.append(btn("pch","cam",p.dead?"צילום":"צילום עכשיו",cam),btn("pch",null,"בחירת תמונה",gal)); w.querySelector(".pch").focus(); }; w.append(t); return w; }
 function openPerson(p,Y=T.y,back=false){
   if(editing&&dirty()&&!confirm("יש שינויים שעוד לא נשמרו. לעבור בלי לשמור?")) return; editing=false; dirty=()=>false;
   if($("dlg").open){ if(!back&&P[$("dlg").dataset.id]&&$("dlg").dataset.id!==p.id) trail.push($("dlg").dataset.id); } else trail=[]; $("dlg").dataset.id=p.id;
   const fs=fullTree(); if(fs&&$("dlg").contains(fs.box)) setFull(fs,false); const b=$("dlgBody"); b.replaceChildren(); const ci=el("div","ci"), q=P[trail[trail.length-1]];
   b.append(bar(q&&(()=>{ trail.pop(); openPerson(q,Y,true); }),q&&"חזרה ל"+dn(q))); if(flash){ const m=el("div","msg"+(flash.bad?" bad":""),flash.t); m.setAttribute("role","status"); b.append(m); flash=null; } b.append(ci);
-  if(p.photo) loadPhoto(p.photo).then(src=>{ if(src&&$("dlg").dataset.id===p.id&&ci.isConnected){ const im=el("img"); im.alt="תמונה של "+p.name; im.src=src; b.prepend(im); } });
+  const noPh=()=>{ if(p.far||p.show) return; ci.prepend(photoBox(p)); };
+  if(p.photo) loadPhoto(p.photo).then(src=>{ if(!($("dlg").dataset.id===p.id&&ci.isConnected)) return; if(!src) return noPh(); const im=el("img"); im.alt="תמונה של "+p.name; im.src=src; b.prepend(im); im.after(photoBox(p,true)); }); else noPh();
   const h2=el("h2",null,p.name+(p.nee?` (לבית ${p.nee})`:"")+(p.dead?" ז״ל":"")); h2.append(ageTag(p)); ci.append(h2); const wh=el("div","where"); wh.append(lineageEl(p)); ci.append(wh); const rc=relCard(p); if(rc) ci.append(rc); const lt=linTree(p); if(lt) ci.append(el("h3","lh","השושלת המשפחתית"),lt); if(lt||p.g<=0){ const fb=BRANCH_OF(p), gb=el("button","add","לעץ המלא: "+famName(fb)); gb.onclick=()=>goFamily(fb); ci.append(gb); } const cs=conSec(p);
   const evs=EV.filter(e=>e.ids.includes(p.id)), box=el("div"); box.style.marginTop="14px"; evs.forEach(e=>box.append(evLine(e,Y,p)));
   const miss=(t,key)=>{ if(p.far||p.show) return; const w=el("div","evl"), k=el("button","add",t); k.onclick=()=>openEdit(p,key); w.append(icon("miss"),k); box.append(w); };
@@ -890,7 +902,7 @@ function delBox(p,f){ if(f.querySelector(".mx")) return; const ar=addedRow(p); i
     try{ SUBS=await post({rows:[undoRow(by,ar,"מחיקת האדם")]}); }catch(z){ ok.disabled=false; ok.textContent="כן, למחוק"; err.textContent="לא נשמר. אפשר לנסות שוב."; return; }
     const gone=(sexOf(p)==="f"?"נמחקה":"נמחק")+" מהלוח ומהעצים."; editing=false; dirty=()=>false; refresh(); const back=P[rcell(ar[12])]||P[trail[trail.length-1]]; flash={t:p.name+" "+gone}; if(back){ trail=trail.filter(i=>P[i]&&i!==back.id); openPerson(back,T.y,true); return; }
     flash=null; const c2=el("div","ci"); c2.append(el("h2",null,p.name),el("p","lead",gone)); $("dlg").dataset.id=""; $("dlgBody").replaceChildren(bar(),c2); }; }
-function openEdit(p,key){ const base0=SUBS.length;
+function openEdit(p,key,file){ const base0=SUBS.length;
   editing=true; $("dlg").dataset.id=p.id; const b=$("dlgBody"), ci=el("div","ci"), get=[]; b.replaceChildren(bar(()=>openPerson(p,T.y,true),"חזרה בלי לשמור"),ci); ci.append(el("h2",null,"עריכה: "+dn(p)),el("div","where","משנים רק מה שרוצים, ובסוף לוחצים שמירה."));
   const sec=(t)=>{ const f=el("div","f"); f.append(el("b",null,t)); ci.append(f); return f; };
   const rid=()=>"NEW-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -953,6 +965,8 @@ function openEdit(p,key){ const base0=SUBS.length;
     flash={t:"נשמר, וכבר מופיע בלוח. תודה!"}; if(photo) try{ SUBS=await post({photo:{by,id:p.id,name:P[p.id].name,data:photo}}); }catch(e){ flash={bad:true,t:"התמונה לא נשמרה. אפשר לנסות שוב דרך עריכה."+(rows.length?" שאר הפרטים נשמרו.":"")}; }
     refresh(); editing=false; dirty=()=>false; openPerson(P[p.id],T.y,true); };
   if(!$("dlg").open) $("dlg").showModal(); b.scrollTop=0; if(key&&S[key]&&S[key]._open) S[key]._open(true);
+  /* קובץ שנבחר מהכרטיס: אותו טיפול כמו בבחירה מהטופס, גלילה לתמונה, ומעבר ל"מי מעדכן?" אם ריק */
+  if(file) pi.onchange({target:{files:[file]}}).then(()=>{ fp.scrollIntoView({block:"center"}); if(!wi.value.trim()) wi.focus({preventScroll:true}); });
 }
 const SUBST={}; const storyOf=r=>{ const t=String(r[11]||"").replace(/^'(?=[=+\-@])/,""), k=t.indexOf("\n"); return {title:(k>0?t.slice(0,k).trim():"")||"סיפור",text:(k<0?t:t.slice(k+1)).trim(),source:"סיפור שנוסף ע״י "+r[1]}; };
 function loadStories(){ for(const k in SUBST) delete SUBST[k]; for(const r of SUBL) if(r[4]==="סיפור"&&P[r[2]]) (SUBST[r[2]]||=[]).push(storyOf(r)); }
