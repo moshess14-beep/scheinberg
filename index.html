@@ -976,7 +976,7 @@ $("dlg").addEventListener("close",()=>{ const s=fullTree(); if(s&&$("dlg").conta
 /* ---------- כפתור העריכה הראשי: מחפשים אדם ועורכים ---------- */
 function openFinder(){ trail=[]; editing=false; dirty=()=>false; $("dlg").dataset.id=""; const b=$("dlgBody"), ci=el("div","ci"), i=el("input","find"), box=el("div"); b.replaceChildren(bar(),ci); ci.append(el("h2",null,"עריכה והוספה")); i.type="search"; i.placeholder="שם"; i.setAttribute("aria-label","חיפוש שם"); i.style.width="100%"; const na=el("button","pen full newp","הוספת אדם חדש"); na.onclick=()=>openAdd(); const l2=el("p","lead","או עריכה של מי שכבר ברשימה. כתבו שם ובחרו:"); l2.style.margin="8px 0"; ci.append(na,l2,i,box);
   const list=()=>{ const q=i.value.trim(); box.replaceChildren(); if(!q) return; const r=DATA.people.filter(p=>p.name.includes(q)).sort((a,c)=>(c.name.startsWith(q)-a.name.startsWith(q))||a.name.localeCompare(c.name,"he")).slice(0,25); r.forEach(p=>{ const h=el("div","hit"), x=el("div"), n=nameBtn(p), l=el("div","r"), k=el("button","pen full"); n.style.fontWeight="600"; l.append(lineageEl(p)); x.append(n,ageTag(p),l); k.append(icon("pen"),"עריכה"); k.setAttribute("aria-label","עריכת "+p.name); k.onclick=()=>openEdit(p); h.append(x,k); box.append(h); }); if(!r.length) box.append(el("p","lead","לא מצאנו שם כזה. נסו שם פרטי בלבד.")); if(q.length>2){ const k=el("button","add","״"+q+"״ לא ברשימה? להוספה"); k.onclick=()=>openAdd(q); box.append(k); } };
-  i.oninput=list; if(FILL_URL){ const p=el("p","lead"), a=el("a",null,"מילוי של משפחה שלמה ברצף"); a.href=FILL_URL; a.style.color="var(--berry)"; p.style.marginTop="18px"; p.append(a); ci.append(p); } if(!$("dlg").open) $("dlg").showModal(); i.focus(); }
+  i.oninput=list; if(FILL_URL){ const a=el("a","pen newp","רשימת החוסרים של המשפחה שלי ✓"); a.href=FILL_URL; a.style.textDecoration="none"; a.style.boxSizing="border-box"; na.after(a); } if(!$("dlg").open) $("dlg").showModal(); i.focus(); }
 $("editBtn").onclick=openFinder;
 
 /* ---------- עדכונים אחרונים ---------- */
@@ -1158,7 +1158,8 @@ function conForm(p,sec){ const had=!!CON, f=sec("כתובת ופרטי קשר"),
       else if(v!==first){ push(home,"addr",v); } }
     const t=ph.value.trim(), m=ml.value.trim(); if(t&&!/^[\d+\-() ]{7,20}$/.test(t)) throw new Error("מספר הטלפון נראה לא תקין."); if(m&&!/^\S+@\S+\.\S+$/.test(m)) throw new Error("כתובת המייל נראית לא תקינה.");
     if((had||t)&&t!==conVal(p.id,"phone")) push(p,"phone",t); if((had||m)&&m!==conVal(p.id,"mail")) push(p,"mail",m); return out; }]; }
-async function saveCon(by,rows){ const j=await fetch(API_URL,{method:"POST",body:JSON.stringify({contact:{by,rows}})}).then(r=>r.json()); if(!j.ok) throw new Error("server"); if(CON) for(const r of rows) (CON[r[0]]||={})[r[2]]={v:r[3],by}; if(j.subs) SUBS=j.subs; }
+/* כל פרט (כתובת, טלפון, מייל) נשמר בבקשה משלו, כדי שיירשם כעדכון נפרד: שורה לכל פרט */
+async function saveCon(by,rows){ const js=await Promise.all(rows.map(r=>fetch(API_URL,{method:"POST",body:JSON.stringify({contact:{by,rows:[r]}})}).then(x=>x.json()))); if(js.some(j=>!j.ok)) throw new Error("server"); if(CON) for(const r of rows) (CON[r[0]]||={})[r[2]]={v:r[3],by}; for(const j of js) if(j.subs&&j.subs.length>=SUBS.length) SUBS=j.subs; }
 
 /* ---------- הוספת אדם: שם, ואז משפט קשר ("בעל של אחות של סבתא רבקה") ---------- */
 /* כל מילת קשר מפורקת לצעדים: C ילד, S אח, P בן זוג, U הורה. הצעד הראשון הוא של האדם החדש */
