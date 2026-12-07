@@ -33,6 +33,51 @@ button{font-family:var(--font);cursor:pointer;border-radius:3px}
 .slide li::before{content:"";position:absolute;right:0;top:1.05rem;width:1rem;height:1rem;background:var(--berry);border-radius:2px}
 .slide li small{display:block;font-size:1.55rem;color:var(--soft);font-weight:400}
 .note{margin-top:auto;font-size:1.5rem;color:var(--soft)}
+/* שקף עם טלפון בצד */
+.split{flex-direction:row;align-items:center;gap:4vw}
+.split>div:first-child{flex:1}
+.split h2{font-size:3.3rem}
+.split ul{font-size:1.9rem}
+.split .phones{flex:none}
+/* צילומי מסך בתוך "טלפון" */
+.phones{display:flex;gap:2.2vw;justify-content:center;align-items:flex-start;flex:1;min-height:0}
+.phones figure{margin:0;display:flex;flex-direction:column;align-items:center;width:15.5rem;opacity:0;transform:translateY(1.2rem);animation:in .6s ease forwards}
+.phones figure:nth-child(2){animation-delay:.5s}.phones figure:nth-child(3){animation-delay:1s}.phones figure:nth-child(4){animation-delay:1.5s}
+@keyframes in{to{opacity:1;transform:none}}
+.phones img{height:56vh;width:auto;max-width:100%;object-fit:contain;border:.45rem solid #2b2522;border-radius:1.4rem;box-shadow:0 .6rem 1.6rem rgba(43,37,34,.25);background:#fff}
+.phones.one img{height:70vh}
+.phones figcaption{margin-top:1.4vh;font-size:1.3rem;font-weight:600;line-height:1.3;text-align:center;max-width:16rem}
+.phones figcaption b{display:inline-flex;align-items:center;justify-content:center;min-width:2.2rem;height:2.2rem;padding:0 .4rem;border-radius:1.1rem;background:var(--berry);color:#fff;font-size:1.25rem;margin-left:.45rem;vertical-align:middle}
+.phones figcaption q{quotes:"״" "״";color:var(--berry);font-weight:800}
+.phones figcaption small{display:block;font-size:1.05rem;font-weight:400;color:var(--soft);margin-top:.35rem}
+.phones .tip{border-right:3px dashed var(--line);padding-right:2.2vw}
+.phones .tip img{height:44vh;opacity:.95}
+.phones .tip figcaption b{background:#a8701c}
+.phones .txt{align-self:center;width:18rem}
+.phones .txt figcaption{font-size:1.7rem;max-width:18rem}
+.how .hh{display:flex;align-items:baseline;gap:1.6rem;margin-bottom:2.5vh}
+.how .hh h2{font-size:3.2rem}
+.how .hh .kicker{background:var(--berry);color:#fff;padding:.15rem .9rem;border-radius:3px;font-size:1.35rem;margin:0}
+/* משימה */
+.tiles{display:flex;gap:2.5vw;justify-content:center}
+.tile{width:19rem;background:var(--paper);border:3px solid var(--line);padding:2.2rem 1.4rem 2rem;text-align:center}
+.tile.big{border-color:var(--berry);box-shadow:0 0 0 .35rem var(--blush)}
+.tile .pt{font-family:var(--font);font-weight:800;font-size:5.6rem;line-height:1;color:var(--berry)}
+.tile .pt::after{content:" נק׳";font-size:1.6rem;font-weight:700;color:var(--soft)}
+.tile .tt{font-family:var(--serif);font-weight:900;font-size:2.5rem;margin:.6rem 0 .4rem;color:var(--ink)}
+.tile .ts{font-size:1.3rem;color:var(--soft);line-height:1.35}
+/* סרטון */
+#s-video video{height:68vh;max-width:90vw;background:#000;border-radius:.6rem;box-shadow:0 .6rem 1.6rem rgba(43,37,34,.25)}
+/* חידות עם ארבע תשובות */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 2vw;width:min(68rem,100%);align-self:center;margin-bottom:2vh}
+.opt{display:flex;align-items:center;gap:1rem;background:var(--paper);border:3px solid var(--line);padding:.6rem 1.2rem;min-height:4.4rem;transition:all .5s}
+.opt .L{flex:none;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--berry);color:#fff;font-weight:800;font-size:1.6rem;display:flex;align-items:center;justify-content:center}
+.opt .T{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1.15;flex:1}
+.opt .T small{display:block;font-family:var(--font);font-size:1.15rem;font-weight:400;color:var(--soft)}
+.opt .C{font-weight:800;font-size:1.5rem;color:var(--soft);display:none}
+.rid.shown .opt{opacity:.38}
+.rid.shown .opt.ok{opacity:1;border-color:var(--berry);background:var(--blush);transform:scale(1.03)}
+.rid.shown .opt .C{display:block}
 /* QR */
 .qrwrap{display:flex;flex-direction:column;align-items:center;gap:1.5vh}
 .qr{background:#fff;padding:1.2rem;border:2px solid var(--line);direction:ltr}
@@ -87,14 +132,14 @@ button{font-family:var(--font);cursor:pointer;border-radius:3px}
 .mini .lk{font-size:1.1rem;font-weight:800;direction:ltr;text-align:right;white-space:nowrap}
 /* חידות */
 .rid{justify-content:flex-start}
-.rid .q{font-family:var(--serif);font-weight:900;font-size:3.5rem;color:var(--ink);line-height:1.2;margin:1.5vh 0 3vh;text-align:center}
-.reveal{align-self:center;font-size:1.8rem;font-weight:700;padding:.8rem 2.4rem;background:var(--berry);color:#fff;border:0}
+.rid .q{font-family:var(--serif);font-weight:900;font-size:2.6rem;color:var(--ink);line-height:1.2;margin:.5vh auto 2.2vh;text-align:center;max-width:70rem;text-wrap:balance}
+.reveal{align-self:center;font-size:1.6rem;font-weight:700;padding:.6rem 2.2rem;background:var(--berry);color:#fff;border:0}
 .ans{text-align:center;display:none}
-.ans .a{font-family:var(--serif);font-weight:900;font-size:3.8rem;line-height:1.15;color:var(--berry)}
-.ans .x{font-size:1.6rem;color:var(--soft);margin-top:.2rem}
+.ans .a{font-family:var(--serif);font-weight:900;font-size:2rem;line-height:1.2;color:var(--berry)}
+.ans .x{font-size:1.45rem;color:var(--soft);margin-top:.2rem}
 .rid.shown .ans{display:block}.rid.shown .reveal{display:none}
 .who{margin-top:auto;text-align:center}
-.who p{margin:0 0 .6rem;font-size:1.2rem;color:var(--soft)}
+.who p{margin:0 0 .4rem;font-size:1.05rem;color:var(--soft)}
 .tbtns{display:flex;gap:1.2vw;justify-content:center}
 .tbtns button{font-size:1.3rem;font-weight:800;padding:.55rem 1rem;width:14.5rem;white-space:nowrap;border:3px solid var(--c);background:var(--paper);color:var(--c);line-height:1.3}
 .tbtns button small{display:block;font-size:.95rem;font-weight:500;color:var(--soft)}
@@ -126,34 +171,71 @@ body.test #testflag{display:block}
  <div class="sub">נכדי סבא צבי וסבתא רבקה ז״ל</div>
 </section>
 
-<section class="screen slide">
- <h2>לוח אחד לכל המשפחה</h2>
- <ul>
-  <li>ימי הולדת, עם הגיל</li>
-  <li>ימי נישואין, וימי הפטירה של מי שכבר איננו</li>
-  <li>תאריכים משפחתיים<small>מפגשים, אזכרות, עלייה לקבר</small></li>
-  <li>חגי ישראל</li>
-  <li>נפתח בטלפון כמו אפליקציה</li>
- </ul>
+<section class="screen slide split">
+ <div>
+  <h2>לוח אחד לכל המשפחה</h2>
+  <ul>
+   <li>ימי הולדת עם הגיל, ימי נישואין וימי זיכרון</li>
+   <li>מפגשים משפחתיים, וחגי ישראל</li>
+   <li>לוחצים על שם: כרטיס עם תמונה ועץ משפחה</li>
+   <li>לדורות הקודמים: סיפור חיים מלא<small>סבא צבי, סבתא בלה, דוד משה…</small></li>
+  </ul>
+ </div>
+ <div class="phones one"><figure><img src="shots/a1.jpg" alt=""></figure></div>
 </section>
 
-<section class="screen slide">
- <h2>מי זה? איך הוא קשור?</h2>
- <ul>
-  <li>לוחצים על שם, ונפתח כרטיס עם תמונה</li>
-  <li>עץ משפחה: הורים, בני זוג, ילדים ונכדים</li>
-  <li>לדורות הקודמים: סיפור חיים מלא וסיפורים<small>סבא צבי, דוד משה, סבתא בלה…</small></li>
- </ul>
+<section class="screen center" id="s-video">
+ <h2 style="font-size:3rem;margin-bottom:2vh">סרטון קצר: ככה זה נראה</h2>
+ <video src="explainer.mp4" poster="explainer.jpg" controls preload="none" playsinline></video>
+ <div class="note" style="margin-top:1.5vh">לחיצה על הסרטון מפעילה אותו · אפשר גם לדלג</div>
 </section>
 
-<section class="screen slide">
- <h2>הנתונים נאספו בשנים קודמות</h2>
- <ul>
-  <li>מהטבלה המשפחתית, מהספר ומהאלבומים</li>
-  <li>בטוח יש טעויות, ובטוח חסרים אנשים</li>
-  <li>כל אחד יכול לתקן ולהוסיף<small>להחליף תמונה, להצטלם עכשיו (״צילום עכשיו״), להוסיף כתובת</small></li>
-  <li>וגם להוסיף תאריך משפחתי</li>
- </ul>
+<section class="screen center" id="s-mission">
+ <div class="kicker">המשימה של הערב</div>
+ <h2 style="font-size:4.2rem;margin-bottom:5vh">משלימים את הלוח ביחד</h2>
+ <div class="tiles">
+  <div class="tile big"><div class="pt">4</div><div class="tt">תמונה</div><div class="ts">הכי חשוב! לכל מי שעוד אין לו<br>אפשר גם להצטלם עכשיו</div></div>
+  <div class="tile"><div class="pt">3</div><div class="tt">תאריך חסר</div><div class="ts">לידה, נישואין<br>או יום זיכרון</div></div>
+  <div class="tile"><div class="pt">5</div><div class="tt">בן משפחה חדש</div><div class="ts">ילד, נכד, בן או בת זוג<br>שעוד לא בלוח</div></div>
+ </div>
+ <div class="note" style="margin-top:4vh">הנקודות הולכות לבית של מי שעודכן · סיפור שווה 2</div>
+</section>
+
+<section class="screen how">
+ <div class="hh"><div class="kicker">לפני כל דבר</div><h2>איך נכנסים לעריכה</h2></div>
+ <div class="phones">
+  <figure><img src="shots/a1.jpg" alt=""><figcaption><b>1</b>לוחצים <q>עריכה והשלמת פרטים</q> בראש האתר</figcaption></figure>
+  <figure><img src="shots/a2.jpg" alt=""><figcaption><b>2</b>כותבים שם, ולוחצים <q>עריכה</q> ליד האדם</figcaption></figure>
+  <figure><img src="shots/a3.jpg" alt=""><figcaption><b>3</b>נפתח טופס עם כל הפרטים שלו</figcaption></figure>
+ </div>
+</section>
+
+<section class="screen how">
+ <div class="hh"><div class="kicker">4 נקודות</div><h2>מוסיפים תמונה</h2></div>
+ <div class="phones">
+  <figure><img src="shots/b1.jpg" alt=""><figcaption><b>1</b>בטופס, ב<q>תמונה</q>: <q>צילום עכשיו</q> או <q>בחירת תמונה</q></figcaption></figure>
+  <figure><img src="shots/b2.jpg" alt=""><figcaption><b>2</b>התמונה מופיעה. כותבים <q>מי מעדכן?</q> ולוחצים <q>שמירה</q></figcaption></figure>
+  <figure><img src="shots/b3.jpg" alt=""><figcaption><b>3</b>נשמר! התמונה כבר בכרטיס, אצל כולם</figcaption></figure>
+  <figure class="tip"><img src="shots/b0.jpg" alt=""><figcaption><b>או</b>ישר מהכרטיס: למי שאין תמונה יש כפתור צילום</figcaption></figure>
+ </div>
+</section>
+
+<section class="screen how">
+ <div class="hh"><div class="kicker">3 נקודות</div><h2>משלימים תאריך חסר</h2></div>
+ <div class="phones">
+  <figure><img src="shots/c1.jpg" alt=""><figcaption><b>1</b>איפה שכתוב <q>חסר</q>, לוחצים <q>הוספת תאריך</q></figcaption></figure>
+  <figure><img src="shots/c2.jpg" alt=""><figcaption><b>2</b>מקלידים, למשל <q>כג שבט תשפ</q>, ובודקים את השורה הירוקה</figcaption></figure>
+  <figure class="txt"><figcaption><b>3</b>כותבים <q>מי מעדכן?</q> ולוחצים <q>שמירה</q><small>אפשר גם בלי שנה, או לסמן <q>לאימות</q> אם לא בטוחים</small></figcaption></figure>
+ </div>
+</section>
+
+<section class="screen how">
+ <div class="hh"><div class="kicker">5 נקודות</div><h2>מוסיפים בן משפחה</h2></div>
+ <div class="phones">
+  <figure><img src="shots/d1.jpg" alt=""><figcaption><b>1</b>בטופס של ההורה: <q>הוספת ילד או ילדה</q><small>בן או בת זוג: באותו טופס, קצת למטה</small></figcaption></figure>
+  <figure><img src="shots/d2.jpg" alt=""><figcaption><b>2</b>שם, בן או בת, ותאריך לידה. אחר כך <q>שמירה</q></figcaption></figure>
+  <figure class="tip"><img src="shots/d0.jpg" alt=""><figcaption><b>או</b>לא מוצאים למי לחבר? <q>הוספת אדם חדש</q> בחלון העריכה</figcaption></figure>
+ </div>
 </section>
 
 <section class="screen center" id="s-qr">
@@ -179,49 +261,54 @@ body.test #testflag{display:block}
   <div class="board"><div class="cap">נקודות לכל 10 נפשות בבית</div><div class="bars" data-bars></div></div>
   <div class="side">
    <div class="feedbox"><h3>מה עודכן עכשיו <span id="last"></span></h3><ul id="feed"></ul></div>
-   <div class="mini"><div class="qr" data-qr></div><div><div class="lk">tinyurl.com/luach-scheinberg</div><div class="rules"><b>הניקוד:</b> תמונה 3 · נישואין 2 · בן משפחה חדש 2 · לידה 2 (בלי שנה 1) · סיפור 2 · פטירה 1 · תיקון שם 1 · אותו פרט לאותו אדם נספר פעם אחת</div></div></div>
+   <div class="mini"><div class="qr" data-qr></div><div><div class="lk">tinyurl.com/luach-scheinberg</div><div class="rules"><b>הניקוד:</b> בן משפחה חדש 5 · תמונה 4 · תאריך 3 · סיפור 2 · אותו פרט לאותו אדם נספר פעם אחת</div></div></div>
   </div>
  </div>
 </section>
 
 <section class="screen rid" data-q="0">
  <div class="kicker" style="text-align:center">סבב 2: חידות · 1 מתוך 5</div>
- <div class="q">מי מבני המשפחה עלה ארצה בגיל תשע וחצי?</div>
+ <div class="q">מי הכי צעיר או צעירה במשפחה, כרגע בלוח?</div>
+ <div class="opts"><div class="opt"><span class="L">א</span><span class="T">תגל אורה<small>בת של רות הס וצבי יצחק קניגסברג</small></span><span class="C"></span></div><div class="opt"><span class="L">ב</span><span class="T">תינוק חמוד<small>בן של אלישבע שחור</small></span><span class="C"></span></div><div class="opt"><span class="L">ג</span><span class="T">בן של חנה ונועם בורו<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ד</span><span class="T">אורה הס<small>בת של ישראל הס ותפארת הס</small></span><span class="C"></span></div></div>
  <button class="reveal">גילוי התשובה</button>
- <div class="ans"><div class="a">סבא צבי</div><div class="x">בחשוון תרצ״ו, עם הוריו ואחיו</div></div>
- <div class="who"><p>מי ענה נכון? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
+ <div class="ans"><div class="a"></div><div class="x">כולל מי שנוסף ללוח הערב</div></div>
+ <div class="who"><p>כל בית בוחר תשובה (א, ב, ג או ד). מי צדק? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
 </section>
 
 <section class="screen rid" data-q="1">
  <div class="kicker" style="text-align:center">סבב 2: חידות · 2 מתוך 5</div>
- <div class="q">על שם מי נקראה דינה?</div>
+ <div class="q">מה היה שמו של אחיה הצעיר של סבתא בלה, שנשאר בפולין ועלה ארצה אחרי השואה?</div>
+ <div class="opts"><div class="opt"><span class="L">א</span><span class="T">בערל<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ב</span><span class="T">אפרים<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ג</span><span class="T">נחמיה<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ד</span><span class="T">לייבל<small></small></span><span class="C"></span></div></div>
  <button class="reveal">גילוי התשובה</button>
- <div class="ans"><div class="a">סבתא דינה פינשמיד</div><div class="x">אמו של סבא דוד, שנספתה בשואה</div></div>
- <div class="who"><p>מי ענה נכון? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
+ <div class="ans"><div class="a"></div><div class="x">אפרים-אלתר ווייסבורד. שנה אחרי העלייה נפטר בחיפה, וסבתא בלה גידלה בביתה את בנו אריה</div></div>
+ <div class="who"><p>כל בית בוחר תשובה (א, ב, ג או ד). מי צדק? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
 </section>
 
 <section class="screen rid" data-q="2">
  <div class="kicker" style="text-align:center">סבב 2: חידות · 3 מתוך 5</div>
- <div class="q">מי שינה את שם משפחתו להר-יפה?</div>
+ <div class="q">באיזה חודש עברי יש בלוח הכי הרבה ימי הולדת, נישואין וזיכרון?</div>
+ <div class="opts"><div class="opt"><span class="L">א</span><span class="T">טבת<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ב</span><span class="T">אייר<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ג</span><span class="T">אדר<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ד</span><span class="T">אלול<small></small></span><span class="C"></span></div></div>
  <button class="reveal">גילוי התשובה</button>
- <div class="ans"><div class="a">דוד משה</div><div class="x">כשעלה ארצה, לפני כל המשפחה</div></div>
- <div class="who"><p>מי ענה נכון? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
+ <div class="ans"><div class="a"></div><div class="x">נספר עכשיו מהלוח, כולל מה שנוסף הערב</div></div>
+ <div class="who"><p>כל בית בוחר תשובה (א, ב, ג או ד). מי צדק? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
 </section>
 
 <section class="screen rid" data-q="3">
  <div class="kicker" style="text-align:center">סבב 2: חידות · 4 מתוך 5</div>
- <div class="q">מי נשאר בפולין עם אחותו פולה כשכל המשפחה עלתה?</div>
+ <div class="q">באיזו עיר נולדו סבתא רבקה ואחיה הגדול, דוד אריה?</div>
+ <div class="opts"><div class="opt"><span class="L">א</span><span class="T">לודז׳<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ב</span><span class="T">בז׳ז׳ין<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ג</span><span class="T">לובלין<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ד</span><span class="T">פיוטרקוב<small></small></span><span class="C"></span></div></div>
  <button class="reveal">גילוי התשובה</button>
- <div class="ans"><div class="a">דוד בערל</div><div class="x">עד שגם היא קיבלה אישור עלייה</div></div>
- <div class="who"><p>מי ענה נכון? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
+ <div class="ans"><div class="a"></div><div class="x">בלובלין. בשנת תרצ״ה, שבוע לפני שבועות, ירדו עם ההורים בנמל יפו, עם שתי מזוודות</div></div>
+ <div class="who"><p>כל בית בוחר תשובה (א, ב, ג או ד). מי צדק? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
 </section>
 
 <section class="screen rid" data-q="4">
  <div class="kicker" style="text-align:center">סבב 2: חידות · 5 מתוך 5</div>
- <div class="q">מי הייתה הנכדה הראשונה של סבא צבי וסבתא רבקה?</div>
+ <div class="q">במה עבדו סבא דוד וסבתא בלה פינשמיד עשרות שנים?</div>
+ <div class="opts"><div class="opt"><span class="L">א</span><span class="T">חנות בדים<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ב</span><span class="T">ביטוח<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ג</span><span class="T">בית מרזח<small></small></span><span class="C"></span></div><div class="opt"><span class="L">ד</span><span class="T">חלוקת חלב<small></small></span><span class="C"></span></div></div>
  <button class="reveal">גילוי התשובה</button>
- <div class="ans"><div class="a">שרהל׳ה (שרה גנץ)</div><div class="x">הנכדה היחידה שסבא צבי הספיק להכיר</div></div>
- <div class="who"><p>מי ענה נכון? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
+ <div class="ans"><div class="a"></div><div class="x">חילקו חלב בלילות ובבקרים, וחסכו כדי לשלוח את הילדים לבתי ספר טובים</div></div>
+ <div class="who"><p>כל בית בוחר תשובה (א, ב, ג או ד). מי צדק? (לחיצה נוספת מבטלת)</p><div class="tbtns"></div></div>
 </section>
 
 <section class="screen" id="s-final">
@@ -234,7 +321,7 @@ body.test #testflag{display:block}
 <nav><button id="prev">→ הקודם</button><div id="dots"></div><button id="next">הבא ←</button></nav>
 
 <script>
-const D={"teams":[{"name":"בן שחר","size":49,"color":"#7b2848"},{"name":"שינברג יוסי ועירית","size":45,"color":"#2f6b6e"},{"name":"שינברג שלמה וציפי","size":14,"color":"#a8701c"},{"name":"הס","size":76,"color":"#465a8c"}],"map":{"SHN-0001":["סבא צבי",-1],"SHN-0002":["סבתא רבקה",-1],"SHN-0003":["סבא יוסף שינברג",-1],"SHN-0004":["סבתא חיה-שרה שינברג",-1],"SHN-0005":["סבא דוד פינשמיד",-1],"SHN-0006":["סבתא חיה-בלה פינשמיד",-1],"SHN-0007":["משה-קלמן (קלונימוס) שינברג",-1],"SHN-0008":["בלימה פרל שינברג",-1],"SHN-0009":["מנחם-מנס הורוביץ",-1],"SHN-0010":["לאה הורוביץ",-1],"SHN-0011":["חיים שלמה פינשמיד",-1],"SHN-0012":["דינה פינשמיד",-1],"SHN-0013":["יהודה לייב ווייסבורד",-1],"SHN-0014":["רבקה ווייסבורד",-1],"SHN-0015":["דוד משה-קלמן הר-יפה",-1],"SHN-0016":["דודה ציפורה הר-יפה",-1],"SHN-0017":["דוד יצחק-נחמיה שינברג",-1],"SHN-0018":["דודה רבקה שינברג",-1],"SHN-0019":["דודה פולה יונס",-1],"SHN-0020":["דוד אברהם-יעקב שינברג",-1],"SHN-0021":["דוד בנימין שינברג",-1],"SHN-0022":["דוד אלחנן-דב (בערל) שינברג",-1],"SHN-0023":["דוד יהודה-לייב (אריה) פינשמיד",-1],"SHN-0024":["דודה אסתר פינשמיד",-1],"SHN-0025":["דינה בן שחר",0],"SHN-0026":["ישראל בן שחר",0],"SHN-0027":["יוסי שינברג",1],"SHN-0028":["עירית (שרה) שינברג",1],"SHN-0029":["שלמה שינברג",2],"SHN-0030":["ציפי שינברג",2],"SHN-0031":["צביקי (צבי יהודה) בן שחר",0],"SHN-0032":["אפרים בן שחר",0],"SHN-0033":["דוד בן שחר",0],"SHN-0034":["שמואל אחיה בן שחר",0],"SHN-0035":["משה בן שחר",0],"SHN-0036":["אהרון בן שחר",0],"SHN-0037":["שרה גנץ",0],"SHN-0038":["חנה בלהה בורו",0],"SHN-0039":["מרים מושקוביץ",0],"SHN-0040":["אורי גנץ",0],"SHN-0041":["עמיחי מושקוביץ",0],"SHN-0042":["נועם יצחק בורו",0],"SHN-0043":["ורד בן שחר",0],"SHN-0044":["אלישבע בן שחר",0],"SHN-0045":["תחיה בן שחר",0],"SHN-0046":["תהילה בן שחר",0],"SHN-0047":["מנחם ציון גנץ",0],"SHN-0048":["בנימין דב גנץ",0],"SHN-0049":["אלישיב יוסף גנץ",0],"SHN-0050":["נעם בצלאל גנץ",0],"SHN-0051":["אורה טובה גנץ",0],"SHN-0052":["אילה גנץ",0],"SHN-0053":["תחיה שושנה גנץ",0],"SHN-0054":["ידידיה בן שחר",0],"SHN-0055":["אריאל בן שחר",0],"SHN-0056":["בנימין בן שחר",0],"SHN-0057":["דוד בן שחר",0],"SHN-0058":["מבשר בן שחר",0],"SHN-0059":["אורי בן שחר",0],"SHN-0060":["יהודה אריה בן שחר",0],"SHN-0061":["מלאכי בן שחר",0],"SHN-0062":["בניה בן שחר",0],"SHN-0063":["שושנה בן שחר",0],"SHN-0064":["לאה בן שחר",0],"SHN-0065":["נעמה בן שחר",0],"SHN-0066":["רוני בן שחר",0],"SHN-0067":["טל תחיה בן שחר",0],"SHN-0068":["נטע בן שחר",0],"SHN-0069":["מעין בן שחר",0],"SHN-0070":["תחיה בן שחר",0],"SHN-0071":["עקיבא בורו",0],"SHN-0072":["יהונתן מושקוביץ",0],"SHN-0073":["אלישע מושקוביץ",0],"SHN-0074":["שושנה בורו",0],"SHN-0075":["צבי שינברג",1],"SHN-0076":["דוד שינברג",1],"SHN-0077":["שירה פדר",1],"SHN-0078":["בעז שינברג",1],"SHN-0079":["נגה בלהה צביאל",1],"SHN-0080":["יהודה שינברג",1],"SHN-0081":["טל שילה",1],"SHN-0082":["ישראל שינברג",2],"SHN-0083":["מרים קליין",2],"SHN-0084":["רחל שינברג",2],"SHN-0085":["נתנאל שינברג",2],"SHN-0086":["אברהם שינברג",2],"SHN-0087":["ישי (ישראל אריה) פדר",1],"SHN-0088":["דוד צביאל",1],"SHN-0089":["נטע יהודה שילה",1],"SHN-0090":["איתמר קליין",2],"SHN-0091":["חני (חנה רות) שינברג",1],"SHN-0092":["אביטל שינברג",1],"SHN-0093":["יפעת שינברג",1],"SHN-0094":["יסכה שינברג",1],"SHN-0095":["ברכה שינברג",2],"SHN-0096":["הלל פדר",1],"SHN-0097":["נווה פדר",1],"SHN-0098":["שבות פדר",1],"SHN-0099":["שילה פדר",1],"SHN-0100":["אליה פדר",1],"SHN-0101":["עז (משולם) צביאל",1],"SHN-0102":["אריאל צביאל",1],"SHN-0103":["אחיה צביאל",1],"SHN-0104":["רני צביאל",1],"SHN-0105":["שחר אברהם שילה",1],"SHN-0106":["חן שילה",1],"SHN-0107":["אסתר הדסה קליין",2],"SHN-0108":["שרה קליין",2],"SHN-0109":["מיכל רבקה קליין",2],"SHN-0110":["אורי שינברג",1],"SHN-0111":["מיכאל שינברג",1],"SHN-0112":["אלישיב שינברג",1],"SHN-0113":["צרי שינברג",1],"SHN-0114":["תהילה שינברג",1],"SHN-0115":["גילי שינברג",1],"SHN-0116":["רנה שינברג",1],"SHN-0117":["נהורה שינברג",1],"SHN-0118":["אוריה (רחל) שינברג",1],"SHN-0119":["טליה שינברג",1],"SHN-0120":["מעיין שינברג",1],"SHN-0121":["רעות שינברג",1],"SHN-0122":["מטר שינברג",1],"SHN-0123":["לחן (חוה) שינברג",1],"SHN-0124":["הודיה שינברג",1],"SHN-0125":["ספיר שינברג",1],"SHN-0126":["אורי שינברג",1],"SHN-0127":["יאיר הס",3],"SHN-0128":["לאה הס",3],"SHN-0129":["רחל שחור",3],"SHN-0130":["אפרים שחור",3],"SHN-0131":["אלישבע שחור",3],"SHN-0132":["אהרן שחור",3],"SHN-0133":["שרה שחור",3],"SHN-0134":["תמר שחור",3],"SHN-0135":["הדסה שחור",3],"SHN-0136":["יהודה שחור",3],"SHN-0137":["בנימין שחור",3],"SHN-0138":["נחמיה שחור",3],"SHN-0139":["יוסף שחור",3],"SHN-0140":["צבי הס",3],"SHN-0141":["אוריה הס",3],"SHN-0142":["עקיבא דוד הס",3],"SHN-0143":["חוני הס",3],"SHN-0144":["סיני הס",3],"SHN-0145":["שירי רחל הס",3],"SHN-0146":["יוסף הס",3],"SHN-0147":["הלל ברוך הס",3],"SHN-0148":["צילה אנטמן",3],"SHN-0149":["משה אנטמן",3],"SHN-0150":["פליאה תהילה אנטמן",3],"SHN-0151":["לבונה אנטמן",3],"SHN-0152":["עז יצחק אנטמן",3],"SHN-0153":["מרים אנטמן",3],"SHN-0154":["שמואל חסדא אנטמן",3],"SHN-0155":["תפארת אנטמן",3],"SHN-0156":["טוביה אנטמן",3],"SHN-0157":["אסתר אנטמן",3],"SHN-0158":["דוד הס",3],"SHN-0159":["נטע הס",3],"SHN-0160":["מבשר אליה הס",3],"SHN-0161":["חרות הס",3],"SHN-0162":["אלחי אברהם הס",3],"SHN-0163":["שחר אסתר הס",3],"SHN-0164":["משה הס",3],"SHN-0165":["חן צילה הס",3],"SHN-0166":["אהוביה דוד הס",3],"SHN-0167":["תמה הס",3],"SHN-0168":["אורה הס",3],"SHN-0169":["נפתלי צבי הס",3],"SHN-0170":["בלהה אוריאל",3],"SHN-0171":["אהרן אוריאל",3],"SHN-0172":["אודיה אוריאל",3],"SHN-0173":["שמואל אליה אוריאל",3],"SHN-0174":["הלל אוריאל",3],"SHN-0175":["אברהם אוריאל",3],"SHN-0176":["חנה ביננפלד",3],"SHN-0177":["יהושמה ביננפלד",3],"SHN-0178":["טל תחיה ביננפלד",3],"SHN-0179":["שיריה ביננפלד",3],"SHN-0180":["נעם ביננפלד",3],"SHN-0181":["אימריה ביננפלד",3],"SHN-0182":["ישראל הס",3],"SHN-0183":["תפארת הס",3],"SHN-0184":["מרים מועטי",3],"SHN-0185":["צפניה מועטי",3],"SHN-0186":["חן רבקה מועטי",3],"SHN-0187":["יצחק הס",3],"SHN-0188":["הדסה הס",3],"SHN-0189":["בנימין הס",3],"SHN-0190":["רות הס",3],"SHN-0191":["נעמי הס",3],"SHN-0192":["דוד שחור",3],"SHN-0193":["מנחם (יהב?)",3],"SHN-0194":["גפן הס",3],"SHN-0195":["אורי אוריאל",3],"SHN-0196":["ישראל אוריאל",3],"SHN-0197":["חותם ביננפלד",3],"SHN-0198":["אילה יהודית מועטי",3],"SHN-0199":["צבי יצחק קניגסברג",3],"SHN-0200":["תגל אורה",3],"SHN-0201":["רינתי הס",3],"SHN-0202":["אורה הס (בת ישראל ותפארת)",3],"SHN-0203":["משה-קלמן שינברג",-1],"SHN-0204":["דוד אפרים שינברג",-1],"SHN-0205":["דודה דבורה שינברג",-1],"SHN-0206":["דוד שמעון יונס",-1],"SHN-0207":["דוד ברוך צביקל",-1],"SHN-0208":["טוביה שינברג",-1],"SHN-0209":["מנחם שינברג",-1],"SHN-0210":["רבקה ברכה בלושטיין",-1],"SHN-0211":["אברהם מרדכי שינברג",-1],"SHN-0212":["לאה פרל שיף",-1],"SHN-0213":["יוסל'ה שינברג",-1],"SHN-0214":["צבי יצחק (הרשל) שינברג",-1],"SHN-0215":["צביקה (אברהם צבי) יונס",-1],"SHN-0216":["אבי פינשמיד",-1],"SHN-0217":["עופר פינשמיד",-1],"SHN-0218":["עינת ברודר",-1],"SHN-0219":["דודה רעיה שינברג",-1],"SHN-0220":["דודה רבקה שינברג (אשת בנימין)",-1],"SHN-0221":["לביא ישראל צביאל",1],"SHN-0222":["שמואל משה קליין",2],"SHN-0223":["בן של חנה ונועם בורו (השם חסר)",0],"SHN-0224":["טליה בן שחר",0],"SHN-0225":["אביטל מנוחה בורו",0],"SHN-0226":["לאה שינברג",2],"SHN-0227":["אברהם הורביץ",-1],"SHN-0228":["בנימין-דוד שינברג",-1],"SHN-0229":["גולדה גליקה שינברג",-1],"SHN-0230":["שרה פרדלה סלומונוביץ",-1],"SHN-0231":["חיה רבקה מנדל",-1],"SHN-0232":["משה קלמן שינברג",-1],"SHN-0233":["צבי (הרשל) שינברג",-1],"SHN-0234":["יוסף שמעון סלומונוביץ",-1],"SHN-0235":["דליה רג'ואן",-1],"SHN-0236":["מיכאל מנדל",-1],"SHN-0237":["יצחק מנדל",-1],"SHN-0238":["איזה (יסכה) שינברג",-1],"SHN-0239":["פסיה ריילה שינברג",-1],"SHN-0240":["לאה לולה שינברג",-1],"SHN-0241":["טאובה טובה (טופצ'ה) שינברג",-1],"SHN-0242":["בלומה שינברג",-1],"SHN-0243":["אלי-ארתק-אלתר בר-לוי פרנקל",-1],"SHN-0244":["טובה פינשמיד",-1],"SHN-0245":["רוזה פינשמיד",-1],"SHN-0246":["שיינדל Rozentzveig",-1],"SHN-0247":["יוסי (יוסף) רוזן",-1],"SHN-0248":["אברהם רוזנצוויג",-1],"SHN-0249":["אפרים אלתר ווייסבורד",-1],"SHN-0250":["ינטה (יוכבד) שטרקמן",-1],"SHN-0251":["אריה (יהודה לייב) בן דוד (ויסבורד)",-1],"SHN-0252":["נעמי",-1],"SHN-0253":["אלעד אפרים בן דוד",-1],"SHN-0254":["חנה שיין",-1],"SHN-0255":["משה קלמן (מקס) שינברג",-1],"SHN-0256":["ג'ו שינברג",-1],"SHN-0257":["אלחנן דב הורביץ",-1],"SHN-0258":["פאווה הורביץ",-1],"SHN-0259":["שרה",-1],"SHN-0260":["אהרון רוזנשטיין",-1],"SHN-0261":["ברוך הרשליק (צבי) Horowicz",-1],"SHN-0262":["חיה הורביץ",-1],"SHN-0263":["ישראל הרשליק (צבי) הורביץ",-1],"SHN-0264":["מירלה הורביץ",-1],"SHN-0265":["דוד הורביץ",-1],"SHN-0266":["פרלה ליפוביץ",-1],"SHN-0267":["נוטה (נתן?) ליפוביץ",-1],"SHN-0268":["ינטה רוזנשטיין",-1],"SHN-0269":["מלכה שמיץ",-1],"SHN-0270":["דוד שמיץ",-1],"SHN-0271":["עמנואל דוד רוזנשטיין",-1],"SHN-0272":["איטה הורוביץ",-1],"SHN-0273":["wachweta (יוכבד) הורוביץ",-1],"SHN-0274":["יעקב אלימלך הורוביץ",-1],"SHN-0275":["רוזה הורוביץ",-1],"SHN-0276":["משה קלינסקי",-1],"SHN-0277":["ברוך צבי הורביץ",-1],"SHN-0278":["שלמה זלמן הורביץ",-1],"SHN-0279":["אלחנן דב הורביץ",-1],"SHN-0280":["רבקה הורביץ",-1],"SHN-0281":["ישראל",-1],"SHN-0282":["דוד שמיץ",-1],"SHN-0283":["מרי",-1],"SHN-0284":["אלחנן דב הורביץ",-1],"SHN-0285":["רונית ליברמן",-1],"SHN-0286":["דודי ברודר",-1],"SHN-0287":["אלון בן דוד",-1],"SHN-0288":["אייל בן דוד",-1],"SHN-0289":["יוסל'ה (יוסף) שיף",-1],"SHN-0290":["אסתר",-1],"SHN-0291":["יפה יונס",-1],"SHN-0292":["ברוך גוטליב",-1],"SHN-0293":["שמעון יונס",-1],"SHN-0294":["ציפי פרילגר",-1],"SHN-0295":["משה'לה סלומונוביץ",-1],"SHN-0296":["יעקב דוד בלושטיין",-1],"SHN-0297":["שרה שיינדל כהן",-1],"SHN-0298":["אברהם לייב",-1],"SHN-0299":["נחמיה חיים בלושטיין",-1],"SHN-0300":["שרה",-1],"SHN-0301":["יהודה יוסף בלושטיין",-1],"SHN-0302":["שרה",-1],"SHN-0303":["ישראל בלושטיין",-1],"SHN-0304":["שרה פעסל",-1],"SHN-0305":["עטרה קריינדל יוטא מאיר",-1],"SHN-0306":["אפרים אליעזר מאיר",-1],"SHN-0307":["זהבה גולדה",-1],"SHN-0308":["חנה שינברג",-1],"SHN-0309":["שרה",-1],"SHN-0310":["רוזה (שושנה) זוננברג",-1],"SHN-0311":["גולדה (זהבה) שינברג",-1],"SHN-0312":["בנימין (בני) Benjamin (Benny) בר-לוי Bar-Levi",-1],"SHN-0313":["משה Moshe בר-לוי Bar-Levi",-1],"SHN-0314":["לאה בן טובים",-1],"SHN-0315":["חנה הלר",-1],"SHN-0316":["ניר בן טובים",-1],"SHN-0317":["עדי",-1],"SHN-0318":["עידן",-1],"SHN-0319":["דור",-1],"SHN-0320":["שש רג'ואן",-1],"SHN-0321":["מנחם",-1],"SHN-0322":["גיא",-1],"SHN-0323":["הילה",-1],"SHN-0324":["עידו",-1],"SHN-0325":["יצחק-צבי ליפשיץ",-1],"SHN-0326":["שגית גולדמן",-1],"SHN-0327":["שרית אל-רום",-1],"SHN-0328":["דנה אליקים",-1],"SHN-0329":["ארבל",-1],"SHN-0330":["נעם",-1],"SHN-0331":["גיא",-1],"SHN-0332":["עידן",-1],"SHN-0333":["רני",-1],"SHN-0334":["ליסה",-1],"SHN-0335":["מישל",-1],"SHN-0336":["אורלי",-1],"SHN-0337":["ראיין",-1],"SHN-0338":["גיל",-1],"SHN-0339":["ערן בר-לוי Bar-Levi",-1],"SHN-0340":["לאה",-1],"SHN-0341":["רואי בר-לוי",-1],"SHN-0342":["עידו בר-לוי Bar-Levi",-1],"SHN-0343":["מאלי",-1],"SHN-0344":["עומר בר-לוי Bar-Levi",-1],"SHN-0345":["רומי בר-לוי Bar-Levi",-1],"SHN-0346":["רחלי",-1],"SHN-0347":["ענבר בר-לוי Bar-Levi",-1],"SHN-0348":["חן פלג",-1],"SHN-0349":["נדב",-1],"SHN-0350":["עמית",-1],"SHN-0351":["נטע",-1],"SHN-0352":["מירי ליעד",-1],"SHN-0353":["סאלי",-1],"SHN-0354":["Estera Ester PEREL",-1],"SHN-0355":["Moszko Moshe Aron PEREL",-1],"SHN-0356":["יעקב מאיר פרל",-1],"SHN-0357":["Chuna Josif Yosef PEREL",-1],"SHN-0358":["יעקב PEREL",-1],"SHN-0359":["חיים יצחק שינברג",-1],"SHN-0360":["אסתר",-1],"SHN-0361":["אסתר חיה שינברג",-1],"SHN-0362":["יהודה אייזנברג",-1],"SHN-0363":["חנה הניה שינברג",-1],"SHN-0364":["יואל אלימלך ווקשטיין",-1],"SHN-0365":["רבקה פרל שינברג",-1],"SHN-0366":["יהודה דוידוביץ'",-1],"SHN-0367":["נחמה לאה שינברג",-1],"SHN-0368":["אליעזר דניאלצ'יק",-1],"SHN-0369":["אלחנן דב שינברג",-1],"SHN-0370":["חיה",-1],"SHN-0371":["שמואל יעקב שינברג",-1],"SHN-0372":["רחל סימה",-1],"SHN-0373":["יהודה לייב שינברג",-1],"SHN-0374":["שרה",-1],"SHN-0375":["שמחה בונים שינברג",-1],"SHN-0376":["פייגי",-1],"SHN-0377":["משה קלמן שינברג",-1],"SHN-0378":["פערי (פערל)",-1],"SHN-0379":["רחל מרים שינברג",-1],"SHN-0380":["פנחס מנחם ברגמן",-1],"SHN-0381":["ציפורה פייגא שינברג",-1],"SHN-0382":["יוסף שרגא קרויזר",-1],"SHN-0383":["פנחס מנחם שינברג",-1],"SHN-0384":["ישראל",-1],"SHN-0385":["אסתר טוייבה",-1],"SHN-0386":["אלחנן דב",-1],"SHN-0387":["ברכה אסתר יוכבד",-1],"SHN-0388":["יוטי (יוטא הנה)",-1],"SHN-0389":["אליעזר ליפמן ברקוביץ",-1],"SHN-0390":["נחמה הידנה",-1],"SHN-0391":["ישראל יעקב זיגילבויים",-1],"SHN-0392":["אסתר שיינדיל",-1],"SHN-0393":["ישראל אליהו טאומן",-1],"SHN-0394":["חנה",-1],"SHN-0395":["אברהם אלביש אלבום",-1],"SHN-0396":["חיה שרה",-1],"SHN-0397":["יהושע העשיל ויסבום",-1],"SHN-0398":["פייגי (פייגא מינטשה)",-1],"SHN-0399":["פנחס מנחם שחורי",-1],"SHN-0400":["מרים",-1],"SHN-0401":["מנחם גד ארנרייך",-1],"SHN-0402":["אלעזר",-1],"SHN-0403":["נחמה שפרה",-1],"SHN-0404":["Hawe Horowicz",-1],"SHN-0405":["יוכבד Frajd",-1],"SHN-0406":["רפאל Frajd",-1],"SHN-0407":["בעריש שפירא",-1],"SHN-0408":["שרה שפירא",-1],"SHN-0409":["אברהם משה בלושטיין",-1],"SHN-0410":["מרים",-1]},"api":"https://script.google.com/macros/s/AKfycbweEv_V66xbgQ-Aqnz9HQ-iiLNSXDiOXDO4tfAYCy3xAWuFFR6a_WeHN8NO9JGO9R4m/exec","link":"https://tinyurl.com/luach-scheinberg","short":"tinyurl.com/luach-scheinberg","riddles":[{"q":"מי מבני המשפחה עלה ארצה בגיל תשע וחצי?","a":"סבא צבי","x":"בחשוון תרצ״ו, עם הוריו ואחיו"},{"q":"על שם מי נקראה דינה?","a":"סבתא דינה פינשמיד","x":"אמו של סבא דוד, שנספתה בשואה"},{"q":"מי שינה את שם משפחתו להר-יפה?","a":"דוד משה","x":"כשעלה ארצה, לפני כל המשפחה"},{"q":"מי נשאר בפולין עם אחותו פולה כשכל המשפחה עלתה?","a":"דוד בערל","x":"עד שגם היא קיבלה אישור עלייה"},{"q":"מי הייתה הנכדה הראשונה של סבא צבי וסבתא רבקה?","a":"שרהל׳ה (שרה גנץ)","x":"הנכדה היחידה שסבא צבי הספיק להכיר"}]};
+const D={"teams":[{"name":"בן שחר","size":49,"color":"#7b2848"},{"name":"שינברג יוסי ועירית","size":45,"color":"#2f6b6e"},{"name":"שינברג שלמה וציפי","size":14,"color":"#a8701c"},{"name":"הס","size":76,"color":"#465a8c"}],"map":{"SHN-0001":["סבא צבי",-1],"SHN-0002":["סבתא רבקה",-1],"SHN-0003":["סבא יוסף שינברג",-1],"SHN-0004":["סבתא חיה-שרה שינברג",-1],"SHN-0005":["סבא דוד פינשמיד",-1],"SHN-0006":["סבתא חיה-בלה פינשמיד",-1],"SHN-0007":["משה-קלמן (קלונימוס) שינברג",-1],"SHN-0008":["בלימה פרל שינברג",-1],"SHN-0009":["מנחם-מנס הורוביץ",-1],"SHN-0010":["לאה הורוביץ",-1],"SHN-0011":["חיים שלמה פינשמיד",-1],"SHN-0012":["דינה פינשמיד",-1],"SHN-0013":["יהודה לייב ווייסבורד",-1],"SHN-0014":["רבקה ווייסבורד",-1],"SHN-0015":["דוד משה-קלמן הר-יפה",-1],"SHN-0016":["דודה ציפורה הר-יפה",-1],"SHN-0017":["דוד יצחק-נחמיה שינברג",-1],"SHN-0018":["דודה רבקה שינברג",-1],"SHN-0019":["דודה פולה יונס",-1],"SHN-0020":["דוד אברהם-יעקב שינברג",-1],"SHN-0021":["דוד בנימין שינברג",-1],"SHN-0022":["דוד אלחנן-דב (בערל) שינברג",-1],"SHN-0023":["דוד יהודה-לייב (אריה) פינשמיד",-1],"SHN-0024":["דודה אסתר פינשמיד",-1],"SHN-0025":["דינה בן שחר",0],"SHN-0026":["ישראל בן שחר",0],"SHN-0027":["יוסי שינברג",1],"SHN-0028":["עירית (שרה) שינברג",1],"SHN-0029":["שלמה שינברג",2],"SHN-0030":["ציפי שינברג",2],"SHN-0031":["צביקי (צבי יהודה) בן שחר",0],"SHN-0032":["אפרים בן שחר",0],"SHN-0033":["דוד בן שחר",0],"SHN-0034":["שמואל אחיה בן שחר",0],"SHN-0035":["משה בן שחר",0],"SHN-0036":["אהרון בן שחר",0],"SHN-0037":["שרה גנץ",0],"SHN-0038":["חנה בלהה בורו",0],"SHN-0039":["מרים מושקוביץ",0],"SHN-0040":["אורי גנץ",0],"SHN-0041":["עמיחי מושקוביץ",0],"SHN-0042":["נועם יצחק בורו",0],"SHN-0043":["ורד בן שחר",0],"SHN-0044":["אלישבע בן שחר",0],"SHN-0045":["תחיה בן שחר",0],"SHN-0046":["תהילה בן שחר",0],"SHN-0047":["מנחם ציון גנץ",0],"SHN-0048":["בנימין דב גנץ",0],"SHN-0049":["אלישיב יוסף גנץ",0],"SHN-0050":["נעם בצלאל גנץ",0],"SHN-0051":["אורה טובה גנץ",0],"SHN-0052":["אילה גנץ",0],"SHN-0053":["תחיה שושנה גנץ",0],"SHN-0054":["ידידיה בן שחר",0],"SHN-0055":["אריאל בן שחר",0],"SHN-0056":["בנימין בן שחר",0],"SHN-0057":["דוד בן שחר",0],"SHN-0058":["מבשר בן שחר",0],"SHN-0059":["אורי בן שחר",0],"SHN-0060":["יהודה אריה בן שחר",0],"SHN-0061":["מלאכי בן שחר",0],"SHN-0062":["בניה בן שחר",0],"SHN-0063":["שושנה בן שחר",0],"SHN-0064":["לאה בן שחר",0],"SHN-0065":["נעמה בן שחר",0],"SHN-0066":["רוני בן שחר",0],"SHN-0067":["טל תחיה בן שחר",0],"SHN-0068":["נטע בן שחר",0],"SHN-0069":["מעין בן שחר",0],"SHN-0070":["תחיה בן שחר",0],"SHN-0071":["עקיבא בורו",0],"SHN-0072":["יהונתן מושקוביץ",0],"SHN-0073":["אלישע מושקוביץ",0],"SHN-0074":["שושנה בורו",0],"SHN-0075":["צבי שינברג",1],"SHN-0076":["דוד שינברג",1],"SHN-0077":["שירה פדר",1],"SHN-0078":["בעז שינברג",1],"SHN-0079":["נגה בלהה צביאל",1],"SHN-0080":["יהודה שינברג",1],"SHN-0081":["טל שילה",1],"SHN-0082":["ישראל שינברג",2],"SHN-0083":["מרים קליין",2],"SHN-0084":["רחל שינברג",2],"SHN-0085":["נתנאל שינברג",2],"SHN-0086":["אברהם שינברג",2],"SHN-0087":["ישי (ישראל אריה) פדר",1],"SHN-0088":["דוד צביאל",1],"SHN-0089":["נטע יהודה שילה",1],"SHN-0090":["איתמר קליין",2],"SHN-0091":["חני (חנה רות) שינברג",1],"SHN-0092":["אביטל שינברג",1],"SHN-0093":["יפעת שינברג",1],"SHN-0094":["יסכה שינברג",1],"SHN-0095":["ברכה שינברג",2],"SHN-0096":["הלל פדר",1],"SHN-0097":["נווה פדר",1],"SHN-0098":["שבות פדר",1],"SHN-0099":["שילה פדר",1],"SHN-0100":["אליה פדר",1],"SHN-0101":["עז (משולם) צביאל",1],"SHN-0102":["אריאל צביאל",1],"SHN-0103":["אחיה צביאל",1],"SHN-0104":["רני צביאל",1],"SHN-0105":["שחר אברהם שילה",1],"SHN-0106":["חן שילה",1],"SHN-0107":["אסתר הדסה קליין",2],"SHN-0108":["שרה קליין",2],"SHN-0109":["מיכל רבקה קליין",2],"SHN-0110":["אורי שינברג",1],"SHN-0111":["מיכאל שינברג",1],"SHN-0112":["אלישיב שינברג",1],"SHN-0113":["צרי שינברג",1],"SHN-0114":["תהילה שינברג",1],"SHN-0115":["גילי שינברג",1],"SHN-0116":["רנה שינברג",1],"SHN-0117":["נהורה שינברג",1],"SHN-0118":["אוריה (רחל) שינברג",1],"SHN-0119":["טליה שינברג",1],"SHN-0120":["מעיין שינברג",1],"SHN-0121":["רעות שינברג",1],"SHN-0122":["מטר שינברג",1],"SHN-0123":["לחן (חוה) שינברג",1],"SHN-0124":["הודיה שינברג",1],"SHN-0125":["ספיר שינברג",1],"SHN-0126":["אורי שינברג",1],"SHN-0127":["יאיר הס",3],"SHN-0128":["לאה הס",3],"SHN-0129":["רחל שחור",3],"SHN-0130":["אפרים שחור",3],"SHN-0131":["אלישבע שחור",3],"SHN-0132":["אהרן שחור",3],"SHN-0133":["שרה שחור",3],"SHN-0134":["תמר שחור",3],"SHN-0135":["הדסה שחור",3],"SHN-0136":["יהודה שחור",3],"SHN-0137":["בנימין שחור",3],"SHN-0138":["נחמיה שחור",3],"SHN-0139":["יוסף שחור",3],"SHN-0140":["צבי הס",3],"SHN-0141":["אוריה הס",3],"SHN-0142":["עקיבא דוד הס",3],"SHN-0143":["חוני הס",3],"SHN-0144":["סיני הס",3],"SHN-0145":["שירי רחל הס",3],"SHN-0146":["יוסף הס",3],"SHN-0147":["הלל ברוך הס",3],"SHN-0148":["צילה אנטמן",3],"SHN-0149":["משה אנטמן",3],"SHN-0150":["פליאה תהילה אנטמן",3],"SHN-0151":["לבונה אנטמן",3],"SHN-0152":["עז יצחק אנטמן",3],"SHN-0153":["מרים אנטמן",3],"SHN-0154":["שמואל חסדא אנטמן",3],"SHN-0155":["תפארת אנטמן",3],"SHN-0156":["טוביה אנטמן",3],"SHN-0157":["אסתר אנטמן",3],"SHN-0158":["דוד הס",3],"SHN-0159":["נטע הס",3],"SHN-0160":["מבשר אליה הס",3],"SHN-0161":["חרות הס",3],"SHN-0162":["אלחי אברהם הס",3],"SHN-0163":["שחר אסתר הס",3],"SHN-0164":["משה הס",3],"SHN-0165":["חן צילה הס",3],"SHN-0166":["אהוביה דוד הס",3],"SHN-0167":["תמה הס",3],"SHN-0168":["אורה הס",3],"SHN-0169":["נפתלי צבי הס",3],"SHN-0170":["בלהה אוריאל",3],"SHN-0171":["אהרן אוריאל",3],"SHN-0172":["אודיה אוריאל",3],"SHN-0173":["שמואל אליה אוריאל",3],"SHN-0174":["הלל אוריאל",3],"SHN-0175":["אברהם אוריאל",3],"SHN-0176":["חנה ביננפלד",3],"SHN-0177":["יהושמה ביננפלד",3],"SHN-0178":["טל תחיה ביננפלד",3],"SHN-0179":["שיריה ביננפלד",3],"SHN-0180":["נעם ביננפלד",3],"SHN-0181":["אימריה ביננפלד",3],"SHN-0182":["ישראל הס",3],"SHN-0183":["תפארת הס",3],"SHN-0184":["מרים מועטי",3],"SHN-0185":["צפניה מועטי",3],"SHN-0186":["חן רבקה מועטי",3],"SHN-0187":["יצחק הס",3],"SHN-0188":["הדסה הס",3],"SHN-0189":["בנימין הס",3],"SHN-0190":["רות הס",3],"SHN-0191":["נעמי הס",3],"SHN-0192":["דוד שחור",3],"SHN-0193":["מנחם (יהב?)",3],"SHN-0194":["גפן הס",3],"SHN-0195":["אורי אוריאל",3],"SHN-0196":["ישראל אוריאל",3],"SHN-0197":["חותם ביננפלד",3],"SHN-0198":["אילה יהודית מועטי",3],"SHN-0199":["צבי יצחק קניגסברג",3],"SHN-0200":["תגל אורה",3],"SHN-0201":["רינתי הס",3],"SHN-0202":["אורה הס (בת ישראל ותפארת)",3],"SHN-0203":["משה-קלמן שינברג",-1],"SHN-0204":["דוד אפרים שינברג",-1],"SHN-0205":["דודה דבורה שינברג",-1],"SHN-0206":["דוד שמעון יונס",-1],"SHN-0207":["דוד ברוך צביקל",-1],"SHN-0208":["טוביה שינברג",-1],"SHN-0209":["מנחם שינברג",-1],"SHN-0210":["רבקה ברכה בלושטיין",-1],"SHN-0211":["אברהם מרדכי שינברג",-1],"SHN-0212":["לאה פרל שיף",-1],"SHN-0213":["יוסל'ה שינברג",-1],"SHN-0214":["צבי יצחק (הרשל) שינברג",-1],"SHN-0215":["צביקה (אברהם צבי) יונס",-1],"SHN-0216":["אבי פינשמיד",-1],"SHN-0217":["עופר פינשמיד",-1],"SHN-0218":["עינת ברודר",-1],"SHN-0219":["דודה רעיה שינברג",-1],"SHN-0220":["דודה רבקה שינברג (אשת בנימין)",-1],"SHN-0221":["לביא ישראל צביאל",1],"SHN-0222":["שמואל משה קליין",2],"SHN-0223":["בן של חנה ונועם בורו (השם חסר)",0],"SHN-0224":["טליה בן שחר",0],"SHN-0225":["אביטל מנוחה בורו",0],"SHN-0226":["לאה שינברג",2],"SHN-0227":["אברהם הורביץ",-1],"SHN-0228":["בנימין-דוד שינברג",-1],"SHN-0229":["גולדה גליקה שינברג",-1],"SHN-0230":["שרה פרדלה סלומונוביץ",-1],"SHN-0231":["חיה רבקה מנדל",-1],"SHN-0232":["משה קלמן שינברג",-1],"SHN-0233":["צבי (הרשל) שינברג",-1],"SHN-0234":["יוסף שמעון סלומונוביץ",-1],"SHN-0235":["דליה רג'ואן",-1],"SHN-0236":["מיכאל מנדל",-1],"SHN-0237":["יצחק מנדל",-1],"SHN-0238":["איזה (יסכה) שינברג",-1],"SHN-0239":["פסיה ריילה שינברג",-1],"SHN-0240":["לאה לולה שינברג",-1],"SHN-0241":["טאובה טובה (טופצ'ה) שינברג",-1],"SHN-0242":["בלומה שינברג",-1],"SHN-0243":["אלי-ארתק-אלתר בר-לוי פרנקל",-1],"SHN-0244":["טובה פינשמיד",-1],"SHN-0245":["רוזה פינשמיד",-1],"SHN-0246":["שיינדל Rozentzveig",-1],"SHN-0247":["יוסי (יוסף) רוזן",-1],"SHN-0248":["אברהם רוזנצוויג",-1],"SHN-0249":["אפרים אלתר ווייסבורד",-1],"SHN-0250":["ינטה (יוכבד) שטרקמן",-1],"SHN-0251":["אריה (יהודה לייב) בן דוד (ויסבורד)",-1],"SHN-0252":["נעמי",-1],"SHN-0253":["אלעד אפרים בן דוד",-1],"SHN-0254":["חנה שיין",-1],"SHN-0255":["משה קלמן (מקס) שינברג",-1],"SHN-0256":["ג'ו שינברג",-1],"SHN-0257":["אלחנן דב הורביץ",-1],"SHN-0258":["פאווה הורביץ",-1],"SHN-0259":["שרה",-1],"SHN-0260":["אהרון רוזנשטיין",-1],"SHN-0261":["ברוך הרשליק (צבי) Horowicz",-1],"SHN-0262":["חיה הורביץ",-1],"SHN-0263":["ישראל הרשליק (צבי) הורביץ",-1],"SHN-0264":["מירלה הורביץ",-1],"SHN-0265":["דוד הורביץ",-1],"SHN-0266":["פרלה ליפוביץ",-1],"SHN-0267":["נוטה (נתן?) ליפוביץ",-1],"SHN-0268":["ינטה רוזנשטיין",-1],"SHN-0269":["מלכה שמיץ",-1],"SHN-0270":["דוד שמיץ",-1],"SHN-0271":["עמנואל דוד רוזנשטיין",-1],"SHN-0272":["איטה הורוביץ",-1],"SHN-0273":["wachweta (יוכבד) הורוביץ",-1],"SHN-0274":["יעקב אלימלך הורוביץ",-1],"SHN-0275":["רוזה הורוביץ",-1],"SHN-0276":["משה קלינסקי",-1],"SHN-0277":["ברוך צבי הורביץ",-1],"SHN-0278":["שלמה זלמן הורביץ",-1],"SHN-0279":["אלחנן דב הורביץ",-1],"SHN-0280":["רבקה הורביץ",-1],"SHN-0281":["ישראל",-1],"SHN-0282":["דוד שמיץ",-1],"SHN-0283":["מרי",-1],"SHN-0284":["אלחנן דב הורביץ",-1],"SHN-0285":["רונית ליברמן",-1],"SHN-0286":["דודי ברודר",-1],"SHN-0287":["אלון בן דוד",-1],"SHN-0288":["אייל בן דוד",-1],"SHN-0289":["יוסל'ה (יוסף) שיף",-1],"SHN-0290":["אסתר",-1],"SHN-0291":["יפה יונס",-1],"SHN-0292":["ברוך גוטליב",-1],"SHN-0293":["שמעון יונס",-1],"SHN-0294":["ציפי פרילגר",-1],"SHN-0295":["משה'לה סלומונוביץ",-1],"SHN-0296":["יעקב דוד בלושטיין",-1],"SHN-0297":["שרה שיינדל כהן",-1],"SHN-0298":["אברהם לייב",-1],"SHN-0299":["נחמיה חיים בלושטיין",-1],"SHN-0300":["שרה",-1],"SHN-0301":["יהודה יוסף בלושטיין",-1],"SHN-0302":["שרה",-1],"SHN-0303":["ישראל בלושטיין",-1],"SHN-0304":["שרה פעסל",-1],"SHN-0305":["עטרה קריינדל יוטא מאיר",-1],"SHN-0306":["אפרים אליעזר מאיר",-1],"SHN-0307":["זהבה גולדה",-1],"SHN-0308":["חנה שינברג",-1],"SHN-0309":["שרה",-1],"SHN-0310":["רוזה (שושנה) זוננברג",-1],"SHN-0311":["גולדה (זהבה) שינברג",-1],"SHN-0312":["בנימין (בני) Benjamin (Benny) בר-לוי Bar-Levi",-1],"SHN-0313":["משה Moshe בר-לוי Bar-Levi",-1],"SHN-0314":["לאה בן טובים",-1],"SHN-0315":["חנה הלר",-1],"SHN-0316":["ניר בן טובים",-1],"SHN-0317":["עדי",-1],"SHN-0318":["עידן",-1],"SHN-0319":["דור",-1],"SHN-0320":["שש רג'ואן",-1],"SHN-0321":["מנחם",-1],"SHN-0322":["גיא",-1],"SHN-0323":["הילה",-1],"SHN-0324":["עידו",-1],"SHN-0325":["יצחק-צבי ליפשיץ",-1],"SHN-0326":["שגית גולדמן",-1],"SHN-0327":["שרית אל-רום",-1],"SHN-0328":["דנה אליקים",-1],"SHN-0329":["ארבל",-1],"SHN-0330":["נעם",-1],"SHN-0331":["גיא",-1],"SHN-0332":["עידן",-1],"SHN-0333":["רני",-1],"SHN-0334":["ליסה",-1],"SHN-0335":["מישל",-1],"SHN-0336":["אורלי",-1],"SHN-0337":["ראיין",-1],"SHN-0338":["גיל",-1],"SHN-0339":["ערן בר-לוי Bar-Levi",-1],"SHN-0340":["לאה",-1],"SHN-0341":["רואי בר-לוי",-1],"SHN-0342":["עידו בר-לוי Bar-Levi",-1],"SHN-0343":["מאלי",-1],"SHN-0344":["עומר בר-לוי Bar-Levi",-1],"SHN-0345":["רומי בר-לוי Bar-Levi",-1],"SHN-0346":["רחלי",-1],"SHN-0347":["ענבר בר-לוי Bar-Levi",-1],"SHN-0348":["חן פלג",-1],"SHN-0349":["נדב",-1],"SHN-0350":["עמית",-1],"SHN-0351":["נטע",-1],"SHN-0352":["מירי ליעד",-1],"SHN-0353":["סאלי",-1],"SHN-0354":["Estera Ester PEREL",-1],"SHN-0355":["Moszko Moshe Aron PEREL",-1],"SHN-0356":["יעקב מאיר פרל",-1],"SHN-0357":["Chuna Josif Yosef PEREL",-1],"SHN-0358":["יעקב PEREL",-1],"SHN-0359":["חיים יצחק שינברג",-1],"SHN-0360":["אסתר",-1],"SHN-0361":["אסתר חיה שינברג",-1],"SHN-0362":["יהודה אייזנברג",-1],"SHN-0363":["חנה הניה שינברג",-1],"SHN-0364":["יואל אלימלך ווקשטיין",-1],"SHN-0365":["רבקה פרל שינברג",-1],"SHN-0366":["יהודה דוידוביץ'",-1],"SHN-0367":["נחמה לאה שינברג",-1],"SHN-0368":["אליעזר דניאלצ'יק",-1],"SHN-0369":["אלחנן דב שינברג",-1],"SHN-0370":["חיה",-1],"SHN-0371":["שמואל יעקב שינברג",-1],"SHN-0372":["רחל סימה",-1],"SHN-0373":["יהודה לייב שינברג",-1],"SHN-0374":["שרה",-1],"SHN-0375":["שמחה בונים שינברג",-1],"SHN-0376":["פייגי",-1],"SHN-0377":["משה קלמן שינברג",-1],"SHN-0378":["פערי (פערל)",-1],"SHN-0379":["רחל מרים שינברג",-1],"SHN-0380":["פנחס מנחם ברגמן",-1],"SHN-0381":["ציפורה פייגא שינברג",-1],"SHN-0382":["יוסף שרגא קרויזר",-1],"SHN-0383":["פנחס מנחם שינברג",-1],"SHN-0384":["ישראל",-1],"SHN-0385":["אסתר טוייבה",-1],"SHN-0386":["אלחנן דב",-1],"SHN-0387":["ברכה אסתר יוכבד",-1],"SHN-0388":["יוטי (יוטא הנה)",-1],"SHN-0389":["אליעזר ליפמן ברקוביץ",-1],"SHN-0390":["נחמה הידנה",-1],"SHN-0391":["ישראל יעקב זיגילבויים",-1],"SHN-0392":["אסתר שיינדיל",-1],"SHN-0393":["ישראל אליהו טאומן",-1],"SHN-0394":["חנה",-1],"SHN-0395":["אברהם אלביש אלבום",-1],"SHN-0396":["חיה שרה",-1],"SHN-0397":["יהושע העשיל ויסבום",-1],"SHN-0398":["פייגי (פייגא מינטשה)",-1],"SHN-0399":["פנחס מנחם שחורי",-1],"SHN-0400":["מרים",-1],"SHN-0401":["מנחם גד ארנרייך",-1],"SHN-0402":["אלעזר",-1],"SHN-0403":["נחמה שפרה",-1],"SHN-0404":["Hawe Horowicz",-1],"SHN-0405":["יוכבד Frajd",-1],"SHN-0406":["רפאל Frajd",-1],"SHN-0407":["בעריש שפירא",-1],"SHN-0408":["שרה שפירא",-1],"SHN-0409":["אברהם משה בלושטיין",-1],"SHN-0410":["מרים",-1]},"api":"https://script.google.com/macros/s/AKfycbweEv_V66xbgQ-Aqnz9HQ-iiLNSXDiOXDO4tfAYCy3xAWuFFR6a_WeHN8NO9JGO9R4m/exec","link":"https://tinyurl.com/luach-scheinberg","short":"tinyurl.com/luach-scheinberg","riddles":[{"q":"מי הכי צעיר או צעירה במשפחה, כרגע בלוח?","o":[["תגל אורה","בת של רות הס וצבי יצחק קניגסברג"],["תינוק חמוד","בן של אלישבע שחור"],["בן של חנה ונועם בורו",""],["אורה הס","בת של ישראל הס ותפארת הס"]],"ids":["SHN-0200","NEW-mxazce6tn96d2","SHN-0223","SHN-0202"],"ans":"live:young","x":"כולל מי שנוסף ללוח הערב"},{"q":"מה היה שמו של אחיה הצעיר של סבתא בלה, שנשאר בפולין ועלה ארצה אחרי השואה?","o":[["בערל",""],["אפרים",""],["נחמיה",""],["לייבל",""]],"ans":1,"x":"אפרים-אלתר ווייסבורד. שנה אחרי העלייה נפטר בחיפה, וסבתא בלה גידלה בביתה את בנו אריה"},{"q":"באיזה חודש עברי יש בלוח הכי הרבה ימי הולדת, נישואין וזיכרון?","o":[["טבת",""],["אייר",""],["אדר",""],["אלול",""]],"ans":"live:month","x":"נספר עכשיו מהלוח, כולל מה שנוסף הערב"},{"q":"באיזו עיר נולדו סבתא רבקה ואחיה הגדול, דוד אריה?","o":[["לודז׳",""],["בז׳ז׳ין",""],["לובלין",""],["פיוטרקוב",""]],"ans":2,"x":"בלובלין. בשנת תרצ״ה, שבוע לפני שבועות, ירדו עם ההורים בנמל יפו, עם שתי מזוודות"},{"q":"במה עבדו סבא דוד וסבתא בלה פינשמיד עשרות שנים?","o":[["חנות בדים",""],["ביטוח",""],["בית מרזח",""],["חלוקת חלב",""]],"ans":3,"x":"חילקו חלב בלילות ובבקרים, וחסכו כדי לשלוח את הילדים לבתי ספר טובים"}],"evm":{"לידה:SHN-0004":2,"לידה:SHN-0009":2,"פטירה:SHN-0016":3,"פטירה:SHN-0020":10,"פטירה:SHN-0022":13,"לידה:SHN-0023":6,"פטירה:SHN-0023":6,"נישואין:SHN-0001,SHN-0002":12,"פטירה:SHN-0001":9,"לידה:SHN-0001":1,"לידה:SHN-0002":11,"פטירה:SHN-0002":1,"פטירה:SHN-0006":12,"פטירה:SHN-0015":7,"פטירה:SHN-0021":11,"פטירה:SHN-0003":6,"פטירה:SHN-0004":12,"פטירה:SHN-0005":11,"לידה:SHN-0127":5,"לידה:SHN-0128":10,"לידה:SHN-0129":5,"לידה:SHN-0130":1,"לידה:SHN-0131":7,"לידה:SHN-0132":2,"לידה:SHN-0133":4,"לידה:SHN-0134":5,"לידה:SHN-0135":4,"לידה:SHN-0136":5,"לידה:SHN-0137":9,"לידה:SHN-0138":8,"לידה:SHN-0139":7,"לידה:SHN-0140":13,"לידה:SHN-0141":10,"לידה:SHN-0142":10,"לידה:SHN-0143":4,"לידה:SHN-0144":7,"לידה:SHN-0145":4,"לידה:SHN-0146":9,"לידה:SHN-0147":7,"לידה:SHN-0148":2,"לידה:SHN-0149":12,"לידה:SHN-0150":11,"לידה:SHN-0151":6,"לידה:SHN-0152":2,"לידה:SHN-0153":4,"לידה:SHN-0154":2,"לידה:SHN-0155":11,"לידה:SHN-0156":3,"לידה:SHN-0158":4,"לידה:SHN-0159":2,"לידה:SHN-0160":6,"לידה:SHN-0161":1,"לידה:SHN-0162":6,"לידה:SHN-0164":6,"לידה:SHN-0165":11,"לידה:SHN-0166":5,"לידה:SHN-0167":10,"לידה:SHN-0168":11,"לידה:SHN-0170":5,"לידה:SHN-0171":4,"לידה:SHN-0172":4,"לידה:SHN-0173":11,"לידה:SHN-0174":9,"לידה:SHN-0176":6,"לידה:SHN-0177":7,"לידה:SHN-0178":10,"לידה:SHN-0179":11,"לידה:SHN-0180":6,"לידה:SHN-0182":5,"לידה:SHN-0184":5,"לידה:SHN-0185":1,"לידה:SHN-0187":8,"לידה:SHN-0189":12,"לידה:SHN-0190":2,"לידה:SHN-0191":5,"לידה:SHN-0169":2,"לידה:SHN-0163":8,"לידה:SHN-0175":1,"לידה:SHN-0181":1,"לידה:SHN-0186":8,"לידה:SHN-0183":10,"לידה:SHN-0157":2,"לידה:SHN-0192":7,"לידה:SHN-0196":6,"לידה:SHN-0198":10,"לידה:SHN-0200":7,"לידה:SHN-0202":8,"נישואין:SHN-0164,SHN-0165":8,"נישואין:SHN-0129,SHN-0130":10,"נישואין:SHN-0187,SHN-0188":1,"נישואין:SHN-0131,SHN-0193":4,"נישואין:SHN-0140,SHN-0141":1,"נישואין:SHN-0148,SHN-0149":2,"נישואין:SHN-0127,SHN-0128":5,"פטירה:SHN-0018":2,"נישואין:SHN-0022,SHN-0205":6,"נישואין:SHN-0021,SHN-0220":9,"נישואין:SHN-0015,SHN-0016":10,"נישואין:SHN-0029,SHN-0030":12,"לידה:SHN-0220":10,"פטירה:SHN-0220":3,"לידה:SHN-0221":4,"לידה:SHN-0222":5,"לידה:SHN-0223":6,"לידה:SHN-0026":8,"לידה:SHN-0025":6,"לידה:SHN-0040":12,"לידה:SHN-0037":4,"לידה:SHN-0047":3,"לידה:SHN-0051":9,"לידה:SHN-0052":12,"לידה:SHN-0048":4,"לידה:SHN-0049":5,"לידה:SHN-0050":3,"לידה:SHN-0053":2,"לידה:SHN-0031":11,"לידה:SHN-0032":12,"לידה:SHN-0043":9,"לידה:SHN-0054":6,"לידה:SHN-0055":11,"לידה:SHN-0063":2,"לידה:SHN-0056":8,"לידה:SHN-0057":10,"לידה:SHN-0064":12,"לידה:SHN-0033":1,"לידה:SHN-0044":7,"לידה:SHN-0065":4,"לידה:SHN-0066":7,"לידה:SHN-0058":6,"לידה:SHN-0059":6,"לידה:SHN-0067":2,"לידה:SHN-0034":2,"לידה:SHN-0045":10,"לידה:SHN-0068":9,"לידה:SHN-0069":11,"לידה:SHN-0224":9,"לידה:SHN-0035":9,"לידה:SHN-0046":11,"לידה:SHN-0060":7,"לידה:SHN-0070":2,"לידה:SHN-0061":13,"לידה:SHN-0062":10,"לידה:SHN-0042":8,"לידה:SHN-0038":2,"לידה:SHN-0071":10,"לידה:SHN-0074":8,"לידה:SHN-0225":9,"לידה:SHN-0041":8,"לידה:SHN-0039":6,"לידה:SHN-0072":4,"לידה:SHN-0073":12,"לידה:SHN-0036":12,"לידה:SHN-0027":8,"לידה:SHN-0028":5,"לידה:SHN-0075":7,"לידה:SHN-0091":3,"לידה:SHN-0114":9,"לידה:SHN-0110":5,"לידה:SHN-0115":3,"לידה:SHN-0111":9,"לידה:SHN-0116":10,"לידה:SHN-0117":3,"לידה:SHN-0076":7,"לידה:SHN-0092":5,"לידה:SHN-0112":6,"לידה:SHN-0118":1,"לידה:SHN-0119":5,"לידה:SHN-0120":3,"לידה:SHN-0121":12,"לידה:SHN-0087":6,"לידה:SHN-0077":7,"לידה:SHN-0096":9,"לידה:SHN-0097":8,"לידה:SHN-0099":12,"לידה:SHN-0100":4,"לידה:SHN-0098":2,"לידה:SHN-0078":3,"לידה:SHN-0093":1,"לידה:SHN-0122":6,"לידה:SHN-0123":13,"לידה:SHN-0113":10,"לידה:SHN-0088":8,"לידה:SHN-0079":6,"לידה:SHN-0101":5,"לידה:SHN-0102":4,"לידה:SHN-0103":3,"לידה:SHN-0104":12,"לידה:SHN-0080":9,"לידה:SHN-0094":7,"לידה:SHN-0124":8,"לידה:SHN-0125":12,"לידה:SHN-0126":10,"לידה:SHN-0089":10,"לידה:SHN-0081":7,"לידה:SHN-0105":12,"לידה:SHN-0106":6,"לידה:SHN-0029":3,"לידה:SHN-0030":11,"לידה:SHN-0084":1,"לידה:SHN-0085":8,"לידה:SHN-0086":7,"לידה:SHN-0082":5,"לידה:SHN-0095":12,"לידה:SHN-0226":10,"לידה:SHN-0090":1,"לידה:SHN-0083":10,"לידה:SHN-0107":12,"לידה:SHN-0108":8,"לידה:SHN-0109":7},"ext":["SHN-0203","SHN-0204","SHN-0208","SHN-0209","SHN-0210","SHN-0211","SHN-0212","SHN-0213","SHN-0214","SHN-0215","SHN-0216","SHN-0217","SHN-0218","SHN-0227","SHN-0228","SHN-0229","SHN-0230","SHN-0231","SHN-0232","SHN-0233","SHN-0234","SHN-0235","SHN-0236","SHN-0237","SHN-0238","SHN-0239","SHN-0240","SHN-0241","SHN-0242","SHN-0243","SHN-0244","SHN-0245","SHN-0246","SHN-0247","SHN-0248","SHN-0249","SHN-0250","SHN-0251","SHN-0252","SHN-0253","SHN-0254","SHN-0255","SHN-0256","SHN-0257","SHN-0258","SHN-0259","SHN-0260","SHN-0261","SHN-0262","SHN-0263","SHN-0264","SHN-0265","SHN-0266","SHN-0267","SHN-0268","SHN-0269","SHN-0270","SHN-0271","SHN-0272","SHN-0273","SHN-0274","SHN-0275","SHN-0276","SHN-0277","SHN-0278","SHN-0279","SHN-0280","SHN-0281","SHN-0282","SHN-0283","SHN-0284","SHN-0285","SHN-0286","SHN-0287","SHN-0288","SHN-0289","SHN-0290","SHN-0291","SHN-0292","SHN-0293","SHN-0294","SHN-0295","SHN-0296","SHN-0297","SHN-0298","SHN-0299","SHN-0300","SHN-0301","SHN-0302","SHN-0303","SHN-0304","SHN-0305","SHN-0306","SHN-0307","SHN-0308","SHN-0309","SHN-0310","SHN-0311","SHN-0312","SHN-0313","SHN-0314","SHN-0315","SHN-0316","SHN-0317","SHN-0318","SHN-0319","SHN-0320","SHN-0321","SHN-0322","SHN-0323","SHN-0324","SHN-0325","SHN-0326","SHN-0327","SHN-0328","SHN-0329","SHN-0330","SHN-0331","SHN-0332","SHN-0333","SHN-0334","SHN-0335","SHN-0336","SHN-0337","SHN-0338","SHN-0339","SHN-0340","SHN-0341","SHN-0342","SHN-0343","SHN-0344","SHN-0345","SHN-0346","SHN-0347","SHN-0348","SHN-0349","SHN-0350","SHN-0351","SHN-0352","SHN-0353","SHN-0354","SHN-0355","SHN-0356","SHN-0357","SHN-0358","SHN-0359","SHN-0360","SHN-0361","SHN-0362","SHN-0363","SHN-0364","SHN-0365","SHN-0366","SHN-0367","SHN-0368","SHN-0369","SHN-0370","SHN-0371","SHN-0372","SHN-0373","SHN-0374","SHN-0375","SHN-0376","SHN-0377","SHN-0378","SHN-0379","SHN-0380","SHN-0381","SHN-0382","SHN-0383","SHN-0384","SHN-0385","SHN-0386","SHN-0387","SHN-0388","SHN-0389","SHN-0390","SHN-0391","SHN-0392","SHN-0393","SHN-0394","SHN-0395","SHN-0396","SHN-0397","SHN-0398","SHN-0399","SHN-0400","SHN-0401","SHN-0402","SHN-0403","SHN-0404","SHN-0405","SHN-0406","SHN-0407","SHN-0408","SHN-0409","SHN-0410"],"mn":{"1":"ניסן","2":"אייר","3":"סיון","4":"תמוז","5":"אב","6":"אלול","7":"תשרי","8":"חשוון","9":"כסלו","10":"טבת","11":"שבט","12":"אדר","13":"אדר"},"born":{"NEW-mxazce6tn96d2":57870225,"SHN-0202":57870109,"SHN-0200":57870015,"SHN-0223":57861228,"SHN-0196":57861215,"SHN-0222":57861119,"SHN-0221":57861011,"SHN-0198":57860301,"NEW-mx63zng4wvfu7":57860007,"NEW-mx6p0yjrscx6o":57850728,"NEW-mx6p3ciz1w1pn":57850728,"NEW-mx64vckvzlw6":57850722,"NEW-mx6mso0pt8x8o":57850720,"NEW-mx69q8tda2ubw":57850704,"NEW-mx64xqnr7e8da":57850519,"NEW-mx64u48j4sd2x":57850329,"NEW-mx63itb5wxj36":57840517,"SHN-0192":57840030,"NEW-mx64q7fvpwmi8":57830912,"SHN-0157":57830821,"NEW-mx7aqlc3tsu4c":57830814,"NEW-mx640v6sqo7ww":57830720,"SHN-0163":57830108,"NEW-mx6mqs1fdzy9o":57821014,"SHN-0169":57820802,"SHN-0175":57820710,"SHN-0226":57820311,"SHN-0224":57820222,"SHN-0225":57820220,"SHN-0139":57820011,"SHN-0109":57820006,"SHN-0180":57811205,"SHN-0156":57810915,"SHN-0121":57810514,"SHN-0104":57810514,"SHN-0062":57810326,"SHN-0126":57810313,"SHN-0113":57810305,"SHN-0147":57810008,"SHN-0106":57801225}};
 const TEST=/(^|[#&])test(&|$)/.test(location.hash);
 if(TEST) document.body.classList.add("test");
 const NS=TEST?"shnGameTest:":"shnGame:";
@@ -265,11 +352,11 @@ function save(){ LS.set("g",G); LS.set("slide",cur); const p=[]; if(G.start) p.p
 
 /* ---------- ניקוד ---------- */
 function points(r){ const k=r[4];
-  if(k==="תמונה") return 3; if(k==="נישואין"||k==="סיפור"||NEW_KINDS.includes(k)) return 2;
-  if(k==="לידה") return rcell(r[7])?2:1; if(k==="פטירה"||k==="שינוי שם") return 1; return 0; }
+  if(NEW_KINDS.includes(k)) return 5; if(k==="תמונה") return 4;
+  if(k==="לידה"||k==="נישואין"||k==="פטירה") return 3; if(k==="סיפור") return 2; return 0; }
 function what(r,n){ const k=r[4];
   return k==="תמונה"?`תמונה של ${n}`: k==="נישואין"?`תאריך נישואין של ${n}`: k==="לידה"?`תאריך לידה של ${n}`: k==="פטירה"?`תאריך פטירה של ${n}`:
-    k==="שינוי שם"?`תיקון שם: ${n}`: k==="סיפור"?`סיפור על ${n}`: `נוסף ללוח: ${n}`; }
+    k==="סיפור"?`סיפור על ${n}`: `נוסף ללוח: ${n}`; }
 function compute(){
   const live=liveRows(ROWS), made={};
   for(const r of live) if(isNewRow(r)){ made[rcell(r[2])]=r; if(rcell(r[13])) made[rcell(r[13])]=r; }
@@ -309,6 +396,7 @@ function render(){
     const key=it.k+"@"+it.ts; if(!seen.has(key)){ seen.add(key); if(!firstFeed) li.classList.add("fresh"); } ul.append(li); }
   while(ul.children.length>1&&ul.scrollHeight>ul.clientHeight+1) ul.lastChild.remove();
   firstFeed=false;
+  $$(".rid.shown").forEach(showAnswer);
 }
 
 /* ---------- שעון ---------- */
@@ -358,9 +446,28 @@ function fake(){
 }
 
 /* ---------- חידות ---------- */
+/* תשובות "חיות": מחושבות מהלוח (הבסיס + מה שנוסף) ברגע הגילוי */
+const ord=m=>m>=7?m-7:m+6, hk=(y,m,d)=>(+y)*10000+ord(+m)*100+(+d), EXT=new Set(D.ext);
+function liveAnswer(R){
+  const live=liveRows(ROWS), idOf=r=>NEW_KINDS.includes(r[4])&&rcell(r[13])?rcell(r[13]):rcell(r[2]);
+  if(R.ans==="live:young"){ const b=Object.assign({},D.born), nm={}; const S=compute();
+    for(const r of live){ const k=r[4]; if((k==="לידה"||k==="ילד חדש")&&rcell(r[7])&&rcell(r[5])&&rcell(r[6])){ const i=idOf(r); if(S.teamOf(i)<0) continue; b[i]=hk(r[7],r[6],r[5]); nm[i]=rcell(r[3]); } }
+    let best=null; for(const i in b) if(!best||b[i]>b[best]) best=i;
+    return {k:R.ids.indexOf(best), name:nm[best]||(D.map[best]||[""])[0]}; }
+  if(R.ans==="live:month"){ const m=Object.assign({},D.evm);
+    for(const r of live){ const k=r[4], i=idOf(r), mo=+rcell(r[6]); if(!mo||EXT.has(i)) continue;
+      if(k==="לידה"||k==="פטירה") m[k+":"+i]=mo; else if(NEW_KINDS.includes(k)) m["לידה:"+i]=mo; else if(k==="נישואין") m["נישואין:"+[i,rcell(r[12])].sort().join(",")]=mo; }
+    const c={}; for(const v of Object.values(m)){ const n=D.mn[v]; c[n]=(c[n]||0)+1; }
+    const cnt=R.o.map(o=>c[o[0]]||0), mx=Math.max(...cnt); return {k:cnt.indexOf(mx), counts:cnt}; }
+  return {k:R.ans};
+}
+function showAnswer(sec){ const R=D.riddles[+sec.dataset.q], A=liveAnswer(R), op=[...sec.querySelectorAll(".opt")];
+  op.forEach((o,j)=>{ o.classList.toggle("ok",j===A.k); o.querySelector(".C").textContent=A.counts?A.counts[j]+" תאריכים":""; });
+  sec.querySelector(".ans .a").textContent=A.k>=0?"התשובה: "+"אבגד"[A.k]+". "+R.o[A.k][0]:"לפי מה שנוסף עכשיו: "+A.name;
+  sec.classList.add("shown"); }
 $$(".rid").forEach(sec=>{ const q=sec.dataset.q;
-  if(SHOWN[q]) sec.classList.add("shown");
-  sec.querySelector(".reveal").onclick=e=>{ e.currentTarget.blur(); sec.classList.add("shown"); SHOWN[q]=1; LS.set("shown",SHOWN); };
+  if(SHOWN[q]) setTimeout(()=>showAnswer(sec),1500);
+  sec.querySelector(".reveal").onclick=e=>{ e.currentTarget.blur(); showAnswer(sec); SHOWN[q]=1; LS.set("shown",SHOWN); };
   const box=sec.querySelector(".tbtns");
   D.teams.forEach((t,i)=>{ const b=document.createElement("button"); b.style.setProperty("--c",t.color); b.textContent="+5 · "+t.name; b.append(document.createElement("small"));
     const sync=()=>b.classList.toggle("on",(BONUS[q]||[]).includes(i)); sync();
@@ -370,10 +477,10 @@ $$(".rid").forEach(sec=>{ const q=sec.dataset.q;
 /* ---------- ניווט בין המסכים ---------- */
 const SCR=$$(".screen"), dots=$("#dots");
 SCR.forEach((s,i)=>{ const d=document.createElement("i"); d.title=String(i+1); d.onclick=()=>go(i); dots.append(d); });
-function go(i){ cur=Math.max(0,Math.min(SCR.length-1,i)); SCR.forEach((s,j)=>s.classList.toggle("on",j===cur)); [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===cur));
+function go(i){ $$("video").forEach(v=>v.pause()); cur=Math.max(0,Math.min(SCR.length-1,i)); SCR.forEach((s,j)=>s.classList.toggle("on",j===cur)); [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===cur));
   $("#prev").style.visibility=cur?"visible":"hidden"; $("#next").style.visibility=cur<SCR.length-1?"visible":"hidden"; save(); render(); }
 $("#next").onclick=e=>{ e.currentTarget.blur(); go(cur+1); }; $("#prev").onclick=e=>{ e.currentTarget.blur(); go(cur-1); };
-document.addEventListener("keydown",e=>{ if(e.target.tagName==="INPUT") return;
+document.addEventListener("keydown",e=>{ if(e.target.tagName==="INPUT"||e.target.tagName==="VIDEO") return;
   if(["ArrowLeft"," ","PageDown"].includes(e.key)){ e.preventDefault(); go(cur+1); }
   else if(["ArrowRight","PageUp","Backspace"].includes(e.key)){ e.preventDefault(); go(cur-1); }
   else if(e.key==="Home") go(0); else if(e.key==="End") go(SCR.length-1); });
